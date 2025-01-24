@@ -164,7 +164,7 @@ const LandingPage = () => {
                   />
                 ))}
               </div>
-              <div className="w-full md:w-1/3 ">
+              <div className="w-full md:w-1/3 md:pt-0 pt-4">
                 <img src={faq} className="object-contain h-[21rem]" />
               </div>
             </div>

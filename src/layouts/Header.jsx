@@ -46,7 +46,7 @@ const Header = () => {
         right: isMenuOpen ? "0%" : "-100%"
       }}>
         <div className=' border-b-2 border-green-600 p-4 flex items-center justify-between'>
-        <Link to="/">
+        <Link to="/" onClick={() => toggleMenu(false)}>
          Gamearn
          </Link>
          <IoClose className=' text-xl cursor-pointer text-white  hover:text-red-600 hover:border hover:rounded hover:border-red-600 ' onClick={() => toggleMenu(false)}/>
@@ -58,7 +58,7 @@ const Header = () => {
                   <Link to={nav.path} className={
           location.pathname === nav.path
             ? "text-[#32e30e]"
-            : "text-white hover:text-[#32e30e]"}>
+            : "text-white hover:text-[#32e30e]"}  onClick={() => toggleMenu(false)} >
                     {nav.label}
                   </Link>
                 </li> 

@@ -111,7 +111,10 @@ const Detail = () => {
                     No related blog posts available.
                   </div>
                 ) : (
-        <BlogCard showRelated={true} relatedBlogs={relatedPosts}/>
+                  <div className="pb-6"> 
+                    <BlogCard showRelated={true} relatedBlogs={relatedPosts}/>
+                  </div>
+        
       )}
     </section>
     </>

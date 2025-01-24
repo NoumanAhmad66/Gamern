@@ -132,7 +132,7 @@ const Blog = () => {
         <h1 className="text-black md:mt-12 text-2xl text-start mb-0">
           All Articles
             </h1>
-            <div className="mt-[-2rem] lg:ml-[-3rem]">
+            <div className="mt-[-2rem] lg:ml-[-3rem] pb-6">
             <BlogCard showAll={true}
              searchQuery={searchQuery}
           />
