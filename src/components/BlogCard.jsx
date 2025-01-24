@@ -90,7 +90,7 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
                       </p>
                     </div>
                     <div className="mt-2">
-                    <Link to={`/${card.slug}`}>
+                    <Link to={`/blogdetail/${card.slug}`}>
                     <button  className="main-btn">
                         Read More
                       </button>

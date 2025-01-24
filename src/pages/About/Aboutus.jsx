@@ -1,11 +1,10 @@
-import Baselayout from "../../layouts/Template/baselayout"
+import Baselayout from "../../layouts/Template/Baselayout"
 
 
 const Aboutus = () => {
   return (
     <>
     <Baselayout/>
-    
     </>
   )
 }
