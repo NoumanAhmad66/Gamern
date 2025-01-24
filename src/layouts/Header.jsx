@@ -36,10 +36,12 @@ const Header = () => {
     <>
    
    <Login showLogin={showLogin} hideloginform={() => toggleLogin(false)} />
-   <div className="black-overlay w-full h-full fixed duration-500 flex items-center justify-center hidden:lg " style={{
+   <div className="black-overlay w-full h-full fixed duration-500 flex items-center justify-center hidden:lg "  style={{
       opacity : isMenuOpen ? 1 : 0,
       visibility : isMenuOpen ? 'visible' : 'hidden',
-    }}>
+    }}
+    onClick={() => toggleMenu(false)}
+    >
       <div onClick={(e) => {e.stopPropagation();}} className="w-64 sm:w-64  md:w-80  bg-[#1E1E1E] overflow-y-auto h-full duration-700 absolute" style={{
         right: isMenuOpen ? "0%" : "-100%"
       }}>
@@ -67,6 +69,7 @@ const Header = () => {
       </div>
       </div>
     </div>
+    {/* header for larger screen */}
     <header className="p-4 md:drop-shadow-lg bg-[#1E1E1E]">
       {/* Main Container */}
       <div className="mx-auto flex max-w-7xl items-center justify-between">
