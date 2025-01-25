@@ -8,7 +8,6 @@ import offer from "../assets/Images/workcard/offer.png";
 import opinion from "../assets/Images/workcard/opinion.png";
 import task from "../assets/Images/workcard/task.png";
 import watch2 from "../assets/Images/workcard/watch.png";
-import blog1 from "../assets/Images/Blog/blog1.png";
 
 export const navlinks = [
   {

@@ -46,7 +46,7 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
 
   return (
     <>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-6 gap-12 md:p-11 md:mt-10 mt-11">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:p-11 md:mt-10 mt-11">
              
               {displayedBlogs.map((card, index) => (
                 
@@ -90,7 +90,7 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
                       </p>
                     </div>
                     <div className="mt-2">
-                    <Link to={`/blogdetail/${card.slug}`}>
+                    <Link to={`/article/${card.slug}`}>
                     <button  className="main-btn">
                         Read More
                       </button>

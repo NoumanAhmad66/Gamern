@@ -128,7 +128,7 @@ const LandingPage = () => {
             <h1 className="bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-2xl">
               Learn, Earn and Stay Ahead in Crypto
             </h1>
-            <p className="w-3/5 mt-3 lg:mt-0 mx-auto">
+            <p className="lg:w-3/5 mt-3 lg:mt-0 mx-auto">
               Discover expert tips, earning strategies, and the latest crypto
               insights. Stay informed and maximize your rewards as you explore
               the ever-evolving world of cryptocurrency with us!
