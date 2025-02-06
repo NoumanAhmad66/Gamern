@@ -9,6 +9,8 @@ import { API } from "../../../Hooks/config.js";
 import Loader from "../../../components/loader.jsx";
 
 
+
+
 const Detail = () => {
   const { slug } = useParams(); // Get the blog ID from the route
 
