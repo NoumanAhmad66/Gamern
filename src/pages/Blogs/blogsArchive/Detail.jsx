@@ -5,18 +5,24 @@ import { FaUserEdit } from "react-icons/fa";
 import { BiSolidCategory } from "react-icons/bi";
 import { CiCalendarDate } from "react-icons/ci";
 import useFetchBlogs from "../../../Hooks/useFetchBlogs.js";
+import Loader from "../../../components/loader.jsx";
+import { API } from "../../../Hooks/config.js";
+
 
 const Detail = () => {
   const { slug } = useParams(); // Get the blog ID from the route
 
   const { blogs, loading} = useFetchBlogs(
-    "https://admin.gamern.xyz/api/articles?populate=*"
+   API.Article_URL
   );
 
 
   // Wait until blogs are loaded
   if (loading) {
-    return <p>Loading...</p>; // Display loading message or spinner
+    return <div className="justify-center items-center flex h-screen">
+     <Loader/>
+    </div>;
+   // Display loading message or spinner
   }
 
   // Find the blog based on slug after blogs are loaded
@@ -62,11 +68,14 @@ const Detail = () => {
           {/* Main Content */}
           <div className="lg:col-span-2">
             {/* Blog Image */}
+            
             <img
               src={`https://admin.gamern.xyz${blog.cover.formats.medium.url}`}
               alt={blog.title}
               className="w-full h-[30rem] object-cover rounded-lg mb-6 shadow-lg shadow-[#0e23e36c] "
+              loading="lazy"
             />
+           
             {/* Blog Description */}
             <p className="text-gray-700 leading-7 text-start">{blog.content}</p>
           </div>
@@ -78,7 +87,7 @@ const Detail = () => {
             {recentArticles.map((item) => (
                 <li key={item.id} className="hover:translate-x-3 transition duration-700 ease-in-out cursor-pointer hover:text-black">
                   <Link
-                    to={`/blogdetail/${item.slug}`}
+                    to={`/article/${item.slug}`}
                     className="text-white hover:text-blue-500"
                   >
                     {item.title}

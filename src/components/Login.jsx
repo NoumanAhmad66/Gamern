@@ -25,7 +25,7 @@ const Login = ({ showLogin, hideloginform, }) => {
   );
 
   if (userExists) {
-    navigate("/home");
+    navigate("/user/dashboard");
     hideloginform();
   } else {
     alert("Invalid email or password.");
@@ -60,11 +60,11 @@ const handleSignUp = (e) => {
 
   return (
     <>
-     <div className="black-overlay w-full h-full fixed duration-500 flex items-center justify-center overflow-hidden pt-14" style={{
+     <div className="black-overlay w-full h-full fixed inset-0 duration-500 flex items-center justify-center overflow-hidden pt-14" style={{
       opacity : showLogin ? 1 : 0,
       visibility : showLogin ? 'visible' : 'hidden',
     }} onClick={hideloginform} >
-      <div onClick={(e) => {e.stopPropagation();}} className="w-[19rem] md:w-[24rem] h-[23rem] md:h-[24rem] backdrop-blur-md bg-[#ffffff] rounded-xl border border-green-600 drop-shadow-2xl" >
+      <div onClick={(e) => {e.stopPropagation()}} className="w-[19rem] md:w-[24rem] h-[23rem] md:h-[24rem] backdrop-blur-md bg-[#ffffff] rounded-xl border border-green-600 drop-shadow-2xl" >
     <div className='p-5'>
     <div className="sm:mx-auto sm:w-full sm:max-w-sm">
           <h2 className="mt-5 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] to-[#0e23e3]">
@@ -88,7 +88,7 @@ const handleSignUp = (e) => {
         <div className="mt-2 flex items-center relative">
           <MdEmail className="absolute left-2 top-[0.6rem] z-10 w-4 h-4 text-slate-600" />
           <input
-            id="email"
+            id={resetPassword ? "reset-email" : "email"}
             name="email"
             type="email"
             placeholder="Email address"
@@ -175,7 +175,7 @@ const handleSignUp = (e) => {
           <div>
             <button
               type="submit"
-              className="main-btn w-full"
+              className="main-btn w-full rounded-2xl"
             >
               {selectedRole ? "Sign up" : "Login"}
             </button>

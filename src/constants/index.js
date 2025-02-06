@@ -1,13 +1,34 @@
 // constants.js
-import play from "../assets/Images/cardimg/play.png";
-import watch from "../assets/Images/cardimg/watching.png";
-import voice from "../assets/Images/cardimg/voice.png";
-import signup from "../assets/Images/workcard/signup.png";
-import earn from "../assets/Images/workcard/earn.png";
-import offer from "../assets/Images/workcard/offer.png";
-import opinion from "../assets/Images/workcard/opinion.png";
-import task from "../assets/Images/workcard/task.png";
-import watch2 from "../assets/Images/workcard/watch.png";
+import play from "../assets/Images/cardimg/play.png?format=webp";
+import watch from "../assets/Images/cardimg/watching.png?format=webp";
+import voice from "../assets/Images/cardimg/voice.png?format=webp";
+import signup from "../assets/Images/workcard/signup.png?format=webp";
+import earn from "../assets/Images/workcard/earn.png?format=webp";
+import offer from "../assets/Images/workcard/offer.png?format=webp";
+import opinion from "../assets/Images/workcard/opinion.png?format=webp";
+import task from "../assets/Images/workcard/task.png?format=webp";
+import watch2 from "../assets/Images/workcard/watch.png?format=webp";
+import bonus from "../assets/Images/dashboard/bonus.png?format=webp";
+import faucet from "../assets/Images/dashboard/faucet.png?format=webp";
+import games from "../assets/Images/dashboard/games.png?format=webp";
+import offers from "../assets/Images/dashboard/offers.png?format=webp";
+import ptc from "../assets/Images/dashboard/ptc.png?format=webp";
+import referral from "../assets/Images/dashboard/referral.png?format=webp";
+import survey from "../assets/Images/dashboard/survey.png?format=webp";
+import bitcoin from "../assets/Images/withdraw/bitcoin.png?format=webp";
+import cwallet from "../assets/Images/withdraw/cwallet.png?format=webp";
+import faucet1 from "../assets/Images/withdraw/faucetpay.webp";
+import payeer1 from "../assets/Images/withdraw/payeer1.png?format=webp";
+import { TbLayoutDashboardFilled } from "react-icons/tb";
+import { FaBitcoin } from "react-icons/fa6";
+import { FaBuysellads,FaUser } from "react-icons/fa";
+import { MdLeaderboard } from "react-icons/md";
+import { PiHandWithdrawFill } from "react-icons/pi";
+import { MdOutlineSupportAgent } from "react-icons/md";
+import { MdAccountBalanceWallet } from "react-icons/md";
+import { SlEnergy } from "react-icons/sl";
+import { FaUsers } from "react-icons/fa6";
+import { FaHandHoldingDollar } from "react-icons/fa6";
 
 export const navlinks = [
   {
@@ -16,7 +37,7 @@ export const navlinks = [
   },
   {
     label: "Blog",
-    path: "/blog",
+    path: "/articles",
   },
   {
     label: "Contact",
@@ -138,76 +159,153 @@ export const faqs = [
     isAccordionOpen: false,
   },
 ];
-export const navbarLinks = [
+
+export const menuitem = [
   {
     title: "Dashboard",
-    links: [
-      {
-        label: "Dashboard",
-        icon: "Home",
-        path: "/",
-      },
-      {
-        label: "Analytics",
-        icon: "ChartColumn",
-        path: "/analytics",
-      },
-      {
-        label: "Reports",
-        icon: "NotepadText",
-        path: "/reports",
-      },
+    icon: TbLayoutDashboardFilled,
+    link: "/user/dashboard"  //
+  },
+  {
+    title: "Earn",
+    icon: FaBitcoin,
+    subItems: [
+      { title: "Daily Bonus", link: "/user/daily-bonus" , image:bonus , Linklabel:"Complete Quest & Earn Bonus Coins", label: "QUESTS"},
+      { title: "Faucet", link: "/user/faucet" , image:faucet , Linklabel:"Earn Every One Hour"  ,label: "Lets Together"},
+      { title: "Tasks", link: "/user/tasks" , image:task , Linklabel:"Take Survey & Earn Coins" , label: "Daily Adventure"},
+      { title: "PTC", link: "/user/ptc" , image:ptc , Linklabel:"View Short Ads & Earn Coins"  ,label: "Paid To Click"},
+      { title: "Surveys", link: "/user/surveys" , image:survey , Linklabel:"Take Survey & Earn Coins"  ,label: "Market Research"},
+      { title: "Games", link: "/user/games" , image: games  , Linklabel:"Play & Win Coins" ,label: "Enjoy All Games"},
+      { title: "Offers", link: "/user/offers" , image:offers , Linklabel:"Complete Offers & Earn Coins"  ,label: "Install Games & App"},
+      { title: "Referral", link: "/user/referral" ,image:referral  , Linklabel:"Earn 40%"  ,label: "Spread The World"},
     ],
   },
   {
-    title: "Customers",
-    links: [
-      {
-        label: "Customers",
-        icon: "Users",
-        path: "/customers",
-      },
-      {
-        label: "New customer",
-        icon: "UserPlus",
-        path: "/new-customer",
-      },
-      {
-        label: "Verified customers",
-        icon: "UserCheck",
-        path: "/verified-customers",
-      },
+    title: "Leaderboard",
+    icon: MdLeaderboard,
+    link: "/user/leaderboard" 
+  },
+  {
+    title: "Withdraw",
+    icon: PiHandWithdrawFill,
+    link: "/user/withdraw" //
+    
+  },
+  {
+    title: "Advertise",
+    icon: FaBuysellads,
+    subItems: [
+      { title: "Deposit", link: "/user/deposit" },
+      { title: "PTC Ads", link: "/user/ptc-ads" },
+      { title: "Create Task", link: "/user/create-task" }
     ],
   },
   {
-    title: "Products",
-    links: [
-      {
-        label: "Products",
-        icon: "Package",
-        path: "/products",
-      },
-      {
-        label: "New product",
-        icon: "PackagePlus",
-        path: "/new-product",
-      },
-      {
-        label: "Inventory",
-        icon: "ShoppingBag",
-        path: "/inventory",
-      },
+    title: "Help & Support",
+    icon: MdOutlineSupportAgent,
+    subItems: [
+      { title: "Live Support", link: "/live-support" },
+      { title: "Contact Us", link: "/contact" },
+      { title: "Faqs", link: "/#faqs" },
+      { title: "Help Articles", link: "/articles" },
     ],
   },
   {
     title: "Settings",
-    links: [
-      {
-        label: "Settings",
-        icon: "Settings",
-        path: "/settings",
-      },
-    ],
+    icon: FaUser,
+  }
+];
+
+export const useraccount =[
+  {
+    title: "My Account",
+    link: "/user/profile",
+  },
+  {
+    title: "Logout",
+    link: "/user/logout",
+  },
+
+]
+// user detail
+export const userDetails =[
+  {
+    name: "John Doe",
+    email: "johndoe@example.com",
+    phone: "+1 123 456 7890",
+    address: "123 Main St, Anytown, USA",
+    dob: "1990-01-01",
+    joined: "2022-01-01",
+  },
+]
+
+export const dashboardStats = [
+  { title: "Account Balance", value: "0 Token" , icon: FaHandHoldingDollar },
+  { title: "Advertiser Balance", value: "0 Token" , icon: MdAccountBalanceWallet},
+  { title: "Energy", value: 0 , icon: SlEnergy },
+  { title: "Referrals", value: 0 , icon: FaUsers },
+];
+
+// withdraw Notes
+
+export const withdrawNotes = [
+  {
+    note: "Please make sure you have enough Coins in your account before withdrawing.",
+  },
+  {
+    note: "Withdrawal requests are subject to review and may be declined.",
+  },
+  {
+    note: "Please provide your bank details and account number when submitting your withdrawal request.",
+  },
+  {
+    note: "Please note that withdrawals may take up to 24 hours to process.",
+  },
+  {
+    note: "Please be aware that withdrawals are subject to change, and we may require additional information or documents to process your request.",
+  },
+  {
+    note: "Please contact our support team for any questions or concerns.",
+  },
+  {
+    note: "Gamearn reserves the right to refuse withdrawals that are deemed inappropriate or illegal.",
   },
 ];
+
+// Deposite Method
+
+export const withdrawMethods = [
+
+  {
+    name: "DirectWallet",
+    description: "Withdraw to Cwallet wallet",
+    minAmount:   "Minimum Amount 50000  Tokens ",
+    image: cwallet,
+    button:"Withdraw to Withdraw to Direct Wallet"
+  },
+  {
+    name: "Payeer",
+    description: "Withdraw to Payeer Account",
+    minAmount:   "Minimum Amount 25000  Tokens ",
+    image : payeer1,
+    button:"Withdraw to Withdraw to Payeer"
+  },
+  {
+    name: "FaucetPay",
+    description: "Withdraw to FaucetPay Wallet",
+    minAmount : "Minimum Amount  6000  Tokens ",
+    image : faucet1,
+    button:"Withdraw to Withdraw to FaucetPay"
+  },
+  {
+    name: "Bitcoin",
+    description: "Withdraw to Bitcoin Wallet",
+    minAmount : "Minimum Amount  5000  Tokens ",
+    image : bitcoin,
+    button:"Withdraw to Withdraw to Bitcoin"
+  },
+ ];
+
+
+
 

@@ -1,10 +1,13 @@
 
 import { Link } from "react-router-dom"
 import useFetchBlogs from "../Hooks/useFetchBlogs";
+import Loader from "./loader";
+import { API } from "../Hooks/config";
+
 const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
 
   const { blogs, loading, error } = useFetchBlogs(
-    "https://admin.gamern.xyz/api/articles?populate=*"
+    API.Article_URL
   );
 
   const filterBlogs = (blogs) => {
@@ -31,7 +34,9 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
 
   // Error and loading handling
   if (loading) {
-    return <h2 className="text-center text-gray-500 justify-center items-center flex">Loading blogs...</h2>;
+    return <div className="justify-center items-center flex">
+     <Loader/>
+    </div>;
   }
 
   if (error) {
@@ -60,12 +65,15 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
 
                   {/* Card Content */}
                   <div className="relative bg-white rounded-xl p-4 shadow-md  h-full items-start flex flex-col">
+                   
                     <img
                       src={`https://admin.gamern.xyz${card.cover.formats.medium.url}`}
                       alt={card.title}
                       className="rounded-lg w-full h-48 object-cover"
+                      loading="lazy"
                     />
-                    <div className="mt-4 text-start">
+                   
+                    <div className="mt-4 text-start h-24">
                       <h3 className=" text-gray-800">
                         {card.title?.length > 33 ? (
                           <>
@@ -91,7 +99,7 @@ const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
                     </div>
                     <div className="mt-2">
                     <Link to={`/article/${card.slug}`}>
-                    <button  className="main-btn">
+                    <button  className="btn-2">
                         Read More
                       </button>
                     </Link>

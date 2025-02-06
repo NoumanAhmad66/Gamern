@@ -1,29 +1,38 @@
-import { useState } from 'react';
-import Sidebar from '../../layouts/Siderbar'; // Sidebar with menu links
-import Dashboard from './Menu/Dashboard'; // Dashboard content
-import Analytics from './Menu/Analytics'; // Analytics content
-import Offers from './Menu/Offers'; 
 
-const Home= () => {
-  const [activeSection, setActiveSection] = useState('dashboard'); // Default to Dashboard
-  
-  // Handle section change on menu click
+import Dashboard from "./Menu/Dashboard";
+import Leaderboard from "./Menu/Leaderboard";
+import Withdraw from "./Menu/Withdraw";
+import Dashboardheader from "../../layouts/Dahboardheader";
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+
+
+
+const Home = () => {
+  const { section } = useParams();
+  const [activeSection, setActiveSection] = useState(section || "dashboard");
+  const navigate = useNavigate(); // Navigate function to control redirection
+
+  // Update activeSection whenever the route changes
+  useEffect(() => {
+    if (section) {
+      setActiveSection(section);
+    }
+  }, [section]);
   const handleSectionChange = (section) => {
     setActiveSection(section);
+    navigate(`/user/${section}`);  // Change URL dynamically
   };
-
+ 
   return (
-    <div className="home-page">
-      <div className="main-content">
-        <Sidebar onSectionChange={handleSectionChange} />
-        
-        <div className="content">
-          {activeSection === 'dashboard' && <Dashboard />}
-          {activeSection === 'analytics' && <Analytics />}
-          {activeSection === 'offers' && <Offers />}
-        </div>
-      </div>
-    </div>
+    <Dashboardheader  activeSection={activeSection} // Pass state
+    handleSectionChange={handleSectionChange} >
+    {/* Main Content for dynamic sections */}
+    
+        {activeSection === "dashboard" && <Dashboard />}
+          {activeSection === "leaderboard" && <Leaderboard />}
+          {activeSection === "withdraw" && <Withdraw />}
+  </Dashboardheader>
   );
 };
 

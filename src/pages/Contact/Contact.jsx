@@ -3,7 +3,6 @@ import { MdEmail } from "react-icons/md";
 import { FaYoutube } from "react-icons/fa";
 import { FaTiktok } from "react-icons/fa6";
 import { IoIosCall } from "react-icons/io";
-import { FaLink } from "react-icons/fa";
 
 function Contact() {
   return (

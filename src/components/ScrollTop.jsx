@@ -2,14 +2,23 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollTop = () => {
-  const location = useLocation(); // Get current location
+  const { pathname, hash } = useLocation(); // Get URL path and hash
 
   useEffect(() => {
-    // Scroll to the top whenever the location changes
-    window.scrollTo(0, 0);
-  }, [location]);
+    if (hash) {
+      // Wait for the element to be available before scrolling
+      setTimeout(() => {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100); // Small delay for smoother experience
+    } else {
+      window.scrollTo(0, 0); // Default: Scroll to top if no hash
+    }
+  }, [pathname, hash]); // Run when path or hash changes
 
-  return null; // This component doesn't render anything
+  return null;
 };
 
 export default ScrollTop;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API } from "../Hooks/config";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -32,7 +33,7 @@ const ContactForm = () => {
     };
 
     try {
-      const response = await fetch("https://admin.gamern.xyz/api/contact-submissions", {
+      const response = await fetch(API.CONTACT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

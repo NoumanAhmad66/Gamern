@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Loader from "../../components/loader";
+import { API } from "../../Hooks/config";
 
 const BaseLayout = () => {
   const { page } = useParams(); // Get the slug from the URL
@@ -15,7 +17,7 @@ const BaseLayout = () => {
 
         // Fetch data from the API using the slug
         const response = await fetch(
-          `https://admin.gamern.xyz/api/pages?filters[slug]=${page}`
+          `${API.ABOUT_PRIVACY_URL}?filters[slug]=${page}`
         );
 
         if (!response.ok) {
@@ -26,7 +28,6 @@ const BaseLayout = () => {
 
         // Extract the relevant data
         const apiData = result.data || []; // Adjust based on API response structure
-        console.log(apiData);
         setFilteredData(apiData.length > 0 ? apiData : null);
        
       } catch (err) {
@@ -40,15 +41,17 @@ const BaseLayout = () => {
   }, [page]); // Re-run when the URL slug changes
 
   if (loading) {
-    return <h2 className="text-center text-gray-500 h-screen justify-center items-center flex">Loading...</h2>;
+    return <h2 className="text-center text-gray-500 h-screen justify-center items-center flex">
+      <Loader/>
+    </h2>;
   }
 
   if (error) {
-    return <h2 className="text-center text-red-500">{error}</h2>;
+    return <h2 className="text-center text-red-500 h-screen justify-center items-center flex ">{error}</h2>;
   }
 
   if (!filteredData) {
-    return <h2 className="text-center text-red-500">Page not found</h2>;
+    return <h1 className="text-center text-red-500 h-screen flex items-center justify-center">Coming Soon!</h1>;
   }
 
   return (

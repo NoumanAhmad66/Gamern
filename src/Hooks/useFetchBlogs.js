@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 
+
 const useFetchBlogs = (apiUrl) => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);

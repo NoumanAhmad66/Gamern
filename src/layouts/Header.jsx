@@ -5,7 +5,6 @@ import { TbMenuDeep } from "react-icons/tb";
 import { IoClose } from "react-icons/io5";
 import Login from '../components/Login'
 import Frombutton from '../components/Frombutton';
-import logo from "../assets/Images/footer/logo.png";
 
 const Header = () => {
   const [showLogin, setShowLogin] = useState(false);
@@ -30,7 +29,7 @@ const Header = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const location = useLocation();
+  const location = useLocation(); 
 
   return (
     <>
@@ -46,8 +45,8 @@ const Header = () => {
         right: isMenuOpen ? "0%" : "-100%"
       }}>
         <div className=' border-b-2 border-green-600 p-4 flex items-center justify-between'>
-        <Link to="/" onClick={() => toggleMenu(false)}>
-         Gamearn
+        <Link to="/" onClick={() => toggleMenu(false)} className='text-xl font-extrabold  whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90%'>
+        Gamern
          </Link>
          <IoClose className=' text-xl cursor-pointer text-white  hover:text-red-600 hover:border hover:rounded hover:border-red-600 ' onClick={() => toggleMenu(false)}/>
         </div>
@@ -76,13 +75,8 @@ const Header = () => {
       {/* Logo */}
       <div>
          <Link to="/" className="flex items-center sm:mb-0 space-x-3 rtl:space-x-reverse ">
-              <img
-                src={logo}
-                className="h-[2rem] md:h-[3rem]"
-                alt="gamearn"
-              />
-              <span className="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
-                Gamearn
+              <span className="text-2xl font-extrabold  whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90%">
+              Gamern
               </span>
          </Link>
 

@@ -3,16 +3,32 @@ import { getRecentArticles } from "../../utils/RecentblogsFilter";
 import { useState} from "react";
 import { Link } from "react-router-dom";
 import useFetchBlogs from "../../Hooks/useFetchBlogs";
+import Loader from "../../components/loader";
+import { API } from "../../Hooks/config.js";
+
 const Blog = () => {
   const [searchQuery, setSearchQuery]=useState("");
-  const { blogs} = useFetchBlogs(
-    "https://admin.gamern.xyz/api/articles?populate=*"
+  const { blogs ,loading , error} = useFetchBlogs(
+    API.Article_URL
   );
- 
-
   const recentArticles = blogs?.length ? getRecentArticles(blogs) : [];
- 
+  if (loading) {
+    return <div className="justify-center items-center flex h-screen">
+     <Loader/>
+    </div>;
+  }
 
+  if (error) {
+    return <h2 className="text-center text-red-500">{error}</h2>;
+  }
+
+  if (recentArticles.length === 0) {
+    return <h2 className="text-center text-red-500">No Recent Articles available</h2>;
+  }
+
+  
+ 
+  
 
   return (
     <>
@@ -62,11 +78,14 @@ const Blog = () => {
                   
                 >
                   <div className="flex flex-col shadow-lg bg-white p-4 h-full">
+                    
                     <img
                       src={`https://admin.gamern.xyz${item.cover.formats.medium.url}`}
                       alt={item.title}
                       className="lg:w-full lg:h-[25rem] md:h-[20rem] object-cover mb-3 shadow-lg"
+                      loading="lazy"
                     />
+                    
                     <div className="mb-1 text-start pt-2">
                       <h1 className="text-lg font-bold mb-2 text-black">
                         {item.title}
@@ -90,15 +109,18 @@ const Blog = () => {
                 <div className="flex flex-col lg:space-y-5 md:space-y-2">
                   {recentArticles.slice(1, 4).map((item, index) => (
                     <Link  key={index}
-                    to={`/blogdetail/${item.slug}`}
+                    to={`/article/${item.slug}`}
                     className="shadow-lg bg-white p-4"
                   >
                     <div className="text-start ">
+                      
                       <img
                         src={`https://admin.gamern.xyz${item.cover.formats.medium.url}`}
                         alt={item.title}
                         className="lg:w-[12rem] lg:h-[10rem] md:w-[7rem] md:h-[7rem] sm:w-16 h-28 object-cover shadow-lg float-left mr-2 mb-1"
+                        loading="lazy"
                       />
+                     
                        
                         <h1 className="text-sm md:text-base font-bold lg:mb-2 mb-0 text-black ">
                           {item.title}

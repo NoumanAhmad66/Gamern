@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import HeroSection from "../../layouts/HeroSection.jsx";
 import Login from "../../components/Login.jsx";
 import { cardDataPayoff, howworkCardData } from "../../constants/index.js";
-import work from "../../assets/Images/workcard/work.png";
+import work from "../../assets/Images/workcard/work.png?formate=webp";
 import Accordion from "../../components/Accordion.jsx";
 import { faqs } from "../../constants/index.js";
 import BlogCard from "../../components/BlogCard.jsx";
-import faq from "../../assets/Images/faqs/faq1.png";
+import faq from "../../assets/Images/faqs/faq1.png?formate=webp";
 
 const LandingPage = () => {
   const [showLogin, setShowLogin] = useState(false);
@@ -16,7 +16,7 @@ const LandingPage = () => {
     <>
       <section className="bg-[#F5F7FB]">
         <Login showLogin={showLogin} hideloginform={() => toggleLogin(false)} />
-        <HeroSection toggleLogin={toggleLogin} />
+        <HeroSection toggleLogin={toggleLogin} showLogin={showLogin} />
         {/* how Make money payoff  */}
         <div className="flex flex-col justify-center items-center bg-[#F5F7FB] p-5 ">
           <div className="container mx-auto md:px-4 text-center">
@@ -35,10 +35,14 @@ const LandingPage = () => {
                 >
                   <div>
                     <div className="flex items-center justify-center shrink-0 mb-3">
-                      <img
-                        className="h-16 w-16 object-covers contrast-125 rounded"
+                      
+                      <img loading="lazy"
+                        className="h-16 w-16 object-covers contrast-125 rounded transition-all duration-500 ease-in-out"
                         src={data.image}
+                        
+                        
                       />
+                      
                     </div>
                     <h2 className="text-white w-[16rem] p-2 rounded absolute top-[-32px] left-[15px] bg-gradient-to-r from-[#2f8f02] via-[#32e30e] to-[#028f09]">
                       {data.title}
@@ -69,10 +73,14 @@ const LandingPage = () => {
                     className="group hover:custom-hover pl-4 h-40 cursor-pointer text-start flex"
                   >
                     <div className="flex items-center">
-                      <img
+                     
+                      <img loading="lazy"
                         src={data.image}
                         className="h-24 w-28 object-contain contrast-125 group-hover:hidden"
+                        width="112"
+                        height="96"
                       />
+                      
                     </div>
                     <div className="flex flex-col justify-center pl-5 lg:w-72">
                       <h3 className="text-black group-hover:text-white  group-hover:p-2 rounded group-hover:absolute top-[-32px] left-[15px] group-hover:bg-gradient-to-r from-[#2f8f02] via-[#32e30e] to-[#028f09]">
@@ -88,7 +96,7 @@ const LandingPage = () => {
 
               {/* Center Image */}
               <div className="flex justify-center">
-                <img
+                <img loading="lazy"
                   src={work}
                   alt="Center Image"
                   className="lg:h-80 lg:w-80 object-fill w-64 h-64 "
@@ -103,10 +111,15 @@ const LandingPage = () => {
                     className="group hover:custom-hover pl-4 h-40 cursor-pointer text-start flex"
                   >
                     <div className="flex items-center">
-                      <img
+                     
+                      <img loading="lazy"
                         src={data.image}
                         className="h-24 w-28 object-contain contrast-125 group-hover:hidden"
+                         width="112"
+                        height="96"
+                       
                       />
+                     
                     </div>
                     <div className="flex flex-col justify-center pl-5 lg:w-72">
                       <h3 className="text-black group-hover:text-white  group-hover:p-2 rounded group-hover:absolute top-[-32px] left-[15px] group-hover:bg-gradient-to-r from-[#2f8f02] via-[#32e30e] to-[#028f09]">
@@ -142,7 +155,7 @@ const LandingPage = () => {
         </section>
 
         {/* Faqs */}
-        <div className="text-center bg-[#F5F7FB] flex flex-col pt-8 drop-shadow-2xl">
+        <div id="faqs" className="text-center bg-[#F5F7FB] flex flex-col pt-8 drop-shadow-2xl">
           <h1 className="bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-2xl">
             FREQUENTLY ASKED QUESTIONS
           </h1>
@@ -165,7 +178,9 @@ const LandingPage = () => {
                 ))}
               </div>
               <div className="w-full md:w-1/3 md:pt-0 pt-4">
-                <img src={faq} className="object-contain h-[21rem]" />
+             
+                <img loading="lazy" src={faq} className="object-contain h-[21rem]"/>
+               
               </div>
             </div>
           </div>
