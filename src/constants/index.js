@@ -37,7 +37,7 @@ export const navlinks = [
   },
   {
     label: "Blog",
-    path: "/articles",
+    path: "/blog",
   },
   {
     label: "Contact",
@@ -170,14 +170,14 @@ export const menuitem = [
     title: "Earn",
     icon: FaBitcoin,
     subItems: [
-      { title: "Daily Bonus", link: "/user/daily-bonus" , image:bonus , Linklabel:"Complete Quest & Earn Bonus Coins", label: "QUESTS"},
-      { title: "Faucet", link: "/user/faucet" , image:faucet , Linklabel:"Earn Every One Hour"  ,label: "Lets Together"},
-      { title: "Tasks", link: "/user/tasks" , image:task , Linklabel:"Take Survey & Earn Coins" , label: "Daily Adventure"},
-      { title: "PTC", link: "/user/ptc" , image:ptc , Linklabel:"View Short Ads & Earn Coins"  ,label: "Paid To Click"},
-      { title: "Surveys", link: "/user/surveys" , image:survey , Linklabel:"Take Survey & Earn Coins"  ,label: "Market Research"},
+      { title: "Daily Bonus", link: "/user/daily-bonus" , image:bonus , Linklabel:"Claim Daliy Bonus", label: "QUESTS"},
+      { title: "Faucet", link: "/user/faucet" , image:faucet , Linklabel:"Claim Your Reward"  ,label: "Lets Together"},
+      { title: "Tasks", link: "/user/tasks" , image:task , Linklabel:"Take Survey" , label: "Daily Adventure"},
+      { title: "PTC", link: "/user/ptc" , image:ptc , Linklabel:"View Short Ads"  ,label: "Paid To Click"},
+      { title: "Surveys", link: "/user/surveys" , image:survey , Linklabel:"Complete Task"  ,label: "Market Research"},
       { title: "Games", link: "/user/games" , image: games  , Linklabel:"Play & Win Coins" ,label: "Enjoy All Games"},
       { title: "Offers", link: "/user/offers" , image:offers , Linklabel:"Complete Offers & Earn Coins"  ,label: "Install Games & App"},
-      { title: "Referral", link: "/user/referral" ,image:referral  , Linklabel:"Earn 40%"  ,label: "Spread The World"},
+      { title: "Referral", link: "/user/referral" ,image:referral  , Linklabel:"Reffer your Friend"  ,label: "Spread The World"},
     ],
   },
   {
@@ -207,7 +207,7 @@ export const menuitem = [
       { title: "Live Support", link: "/live-support" },
       { title: "Contact Us", link: "/contact" },
       { title: "Faqs", link: "/#faqs" },
-      { title: "Help Articles", link: "/articles" },
+      { title: "Help Articles", link: "/blog" },
     ],
   },
   {

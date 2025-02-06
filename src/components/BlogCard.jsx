@@ -7,7 +7,7 @@ import { API } from "../Hooks/config";
 const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {
 
   const { blogs, loading, error } = useFetchBlogs(
-    API.Article_URL
+   `${API.GAMRNAPI}articles?populate=*`
   );
 
   const filterBlogs = (blogs) => {
