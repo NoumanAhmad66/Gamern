@@ -9,7 +9,7 @@ import { API } from "../../Hooks/config.js";
 const Blog = () => {
   const [searchQuery, setSearchQuery]=useState("");
   const { blogs ,loading , error} = useFetchBlogs(
-    API.Article_URL
+    `${API.GAMRNAPI}articles?populate=*`
   );
   const recentArticles = blogs?.length ? getRecentArticles(blogs) : [];
   if (loading) {

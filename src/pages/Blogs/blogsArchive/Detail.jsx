@@ -15,7 +15,7 @@ const Detail = () => {
   const { slug } = useParams(); // Get the blog ID from the route
 
   const { blogs, loading} = useFetchBlogs(
-   API.Article_URL
+   `${API.GAMRNAPI}articles?populate=*`
   );
 
 

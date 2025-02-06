@@ -33,7 +33,7 @@ const ContactForm = () => {
     };
 
     try {
-      const response = await fetch(API.CONTACT_URL, {
+      const response = await fetch(`${API.GAMRNAPI}contact-submissions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

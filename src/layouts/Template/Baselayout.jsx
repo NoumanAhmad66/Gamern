@@ -17,7 +17,7 @@ const BaseLayout = () => {
 
         // Fetch data from the API using the slug
         const response = await fetch(
-          `${API.ABOUT_PRIVACY_URL}?filters[slug]=${page}`
+          `${API.GAMRNAPI}pages?filters[slug]=${page}`
         );
 
         if (!response.ok) {

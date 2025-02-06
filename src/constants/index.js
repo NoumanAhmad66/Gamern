@@ -58,11 +58,11 @@ export const footerlinks =[
     path: "/privacy-policy",
   },
   {
-    label: "Blog & Earning Guide",
+    label: "Articles",
     path: "/blog",
   },
   {
-    label: "Customer Support",
+    label: "Contact Us",
     path: "/contact",
   },
 
