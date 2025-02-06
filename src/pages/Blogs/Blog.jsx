@@ -3,7 +3,7 @@ import { getRecentArticles } from "../../utils/RecentblogsFilter";
 import { useState} from "react";
 import { Link } from "react-router-dom";
 import useFetchBlogs from "../../Hooks/useFetchBlogs";
-import Loader from "../../components/loader.jsx";
+import Loader from "../../components/Loadercontent.jsx";
 import { API } from "../../Hooks/config.js";
 
 const Blog = () => {

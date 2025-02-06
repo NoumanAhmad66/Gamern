@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom"
 import useFetchBlogs from "../Hooks/useFetchBlogs";
-import Loader from "./loader";
+import Loader from "./Loadercontent";
 import { API } from "../Hooks/config";
 
 const BlogCard = ({  showAll, relatedBlogs,showRelated,searchQuery= "" }) => {

@@ -6,7 +6,7 @@ import { BiSolidCategory } from "react-icons/bi";
 import { CiCalendarDate } from "react-icons/ci";
 import useFetchBlogs from "../../../Hooks/useFetchBlogs.js";
 import { API } from "../../../Hooks/config.js";
-import Loader from "../../../components/loader.jsx";
+import Loader from "../../../components/Loadercontent.jsx";
 
 
 
