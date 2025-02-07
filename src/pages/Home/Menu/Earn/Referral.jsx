@@ -2,7 +2,7 @@ import React from "react";
 import { dashboardStats } from "../../../../constants/index.js"; // Ensure correct path to your constants file
 import { FaMoneyCheckAlt } from "react-icons/fa";
 
-const Referralpage = () => {
+const Referral = () => {
   // Extract referral data from dashboardStats array
   const referralStat = dashboardStats.find(
     (stat) => stat.title === "Referrals"
@@ -146,4 +146,4 @@ const Referralpage = () => {
   );
 };
 
-export default Referralpage;
+export default Referral;
