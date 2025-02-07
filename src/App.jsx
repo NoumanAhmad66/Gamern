@@ -14,7 +14,7 @@ import Deposite from "./pages/Home/Menu/Advertise/Deposite.jsx";
 import Dashboardheader from "./layouts/Dahboardheader.jsx";
 import PTC from "./pages/Home/Menu/Advertise/PTC.jsx";
 import CreateTask from "./pages/Home/Menu/Advertise/CreateTask.jsx";
-import ReferralPage from "./pages/Home/Menu/Earn/Referralpage";
+import Referralpage from "./pages/Home/Menu/Earn/Referralpage.jsx";
 
 
 
@@ -53,7 +53,7 @@ const App = () => {
         <Route path="/user/deposit" element={<OtherLayout><Deposite/></OtherLayout>} />
         <Route path="/user/ptc-ads" element={<OtherLayout><PTC/></OtherLayout>}/>
         <Route path="/user/create-task" element={<OtherLayout><CreateTask/></OtherLayout>}/>
-        <Route path="/user/referral" element={<OtherLayout><ReferralPage/></OtherLayout>}/>
+        <Route path="/user/referral" element={<OtherLayout><Referralpage/></OtherLayout>}/>
       </Routes>
     </Router>
   );
