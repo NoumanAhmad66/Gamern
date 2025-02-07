@@ -100,7 +100,7 @@ const Withdraw = () => {
    {/* withdrawhistroy tabel */}
    <div className="container mx-auto md:px-3 px-4">
    <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1">Withdraw History:</h2>
-  <div className="bg-white shadow-md rounded-lg overflow-hidden">
+  <div className="bg-white shadow-lg shadow-[#0e23e36c]  rounded-lg overflow-hidden border-b-4  border-[#2f8f02]">
     
     {/* Ensure table is scrollable */}
     <div className="relative overflow-x-auto">

@@ -55,8 +55,8 @@ const Referral = () => {
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 mb-8">
-            <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-md  cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
               <div className="flex gap-7">
                 <div className="flex flex-wrap justify-around gap-1">
                   {referralStat?.icon && (
@@ -74,8 +74,8 @@ const Referral = () => {
                 </div>
               </div>
             </div>
-            <div>
-              <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-md  cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
+            
+              <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
                 <div className="flex gap-7">
                   <FaMoneyCheckAlt className="text-[#32e30e] text-5xl" />
                   <div className="flex flex-col text-left">
@@ -88,15 +88,16 @@ const Referral = () => {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <div className="text-center mt-4">
+               
+              <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0 text-center">
+          <p className="mt-2 text-sm text-slate-600">
+              Claim your commission to increase your earnings.
+            </p>
             <button className="main-btn rounded-md  text-white">
               Claim Referral Commission
             </button>
-            <p className="mt-2 text-sm">
-              Claim your commission to increase your earnings.
-            </p>
+            
+          </div>
           </div>
         </div>
       </section>
@@ -105,10 +106,10 @@ const Referral = () => {
         <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1">
           Referral History
         </h2>
-        <div className="bg-white shadow-md rounded-lg overflow-hidden">
+        <div className="bg-white shadow-lg shadow-[#0e23e36c]  rounded-lg overflow-hidden border-b-4  border-[#2f8f02]">
           {/* Ensure table is scrollable */}
           <div className="relative overflow-x-auto">
-            <table className="w-full text-sm text-left rtl:text-right ">
+            <table className="w-full text-sm text-left rtl:text-right  ">
               <thead className="md:text-base text-sm  text-center  md:table-header-group bg-gray-800 text-white">
                 <tr className="border-b">
                   <th className="md:px-6 px-3 py-3">No.</th>
