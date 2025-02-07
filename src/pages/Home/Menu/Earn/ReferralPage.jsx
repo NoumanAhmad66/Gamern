@@ -7,7 +7,6 @@ const Referralpage = () => {
   const referralStat = dashboardStats.find(
     (stat) => stat.title === "Referrals"
   );
-  const numberOfReferrals = referralStat ? referralStat.value : 0;
 
   // Dummy referral card data
   const referralLink = "https://example.com/referral/ABC123";
