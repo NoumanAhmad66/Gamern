@@ -18,6 +18,7 @@ import ReferralPage from "./pages/Home/Menu/Earn/Referralpage";
 
 
 
+
 const App = () => {
  
   const DefaultLayout = ({ children }) => (
