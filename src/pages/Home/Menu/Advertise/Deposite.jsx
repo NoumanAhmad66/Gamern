@@ -82,11 +82,11 @@ const Deposite = () => {
 
       {/* Deposit History */}
       <div className="container mx-auto md:px-3 px-4">
-      <div className="bg-[#222629] p-6 rounded-lg shadow-md">
-        <h2 className="text-lg font-bold text-white mb-4">Deposit History</h2>
+      <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1">Deposit History</h2>
+      <div className="bg-white shadow-md rounded-lg overflow-hidden">
         <div className="relative overflow-x-auto">
         <table className="w-full text-sm text-left rtl:text-right text-white">
-          <thead className="border-b border-gray-600 md:text-xl text-xs bg-gray-900 text-center">
+          <thead className="border-b md:text-xl text-xs bg-gray-900 text-center">
             <tr>
               <th scope="col" className="md:px-6 px-3 py-3">ID</th>
               <th scope="col" className="md:px-6 px-3 py-3">Status</th>
@@ -97,14 +97,14 @@ const Deposite = () => {
           </thead>
           <tbody>
             {depositHistory.map((deposit) => (
-              <tr key={deposit.id} className="border-b border-gray-700 text-center md:text-xl text-xs ">
-                 <th scope="row" className="px-6 py-4 font-medium text-white whitespace-nowrap">
+              <tr key={deposit.id} className="border-b text-center md:text-xl text-xs ">
+                 <th scope="row" className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-900">
                  {deposit.id}
                 </th>
-                <td className="md:px-6 px-3 py-4">{deposit.status}</td>
-                <td className="md:px-6 px-3 py-4">{deposit.amount} USD</td>
-                <td className="md:px-6 px-3 py-4">{deposit.paymentmethod} USD</td>
-                <td className="md:px-6 px-3 py-4">{deposit.date}</td>
+                <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.status}</td>
+                <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.amount} USD</td>
+                <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.paymentmethod} USD</td>
+                <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.date}</td>
               </tr>
             ))}
           </tbody>

@@ -21,12 +21,12 @@ const Withdraw = () => {
 
   return (
     <>
-    <div className="bg-[#F5F7FB] py-5  md:px-2">
+    <div className="bg-[#F5F7FB] md:py-5 pb-5   md:px-2">
       <section className="md:mx-2">
-            <div className="container mx-auto md:px-3 px-4 text-center ">
+            <div className="container mx-auto md:px-3  text-center ">
                       <div className="flex md:py-11">
-                      <div className="w-full relative bg-[#222629]  flex flex-col justify-center  py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
-                       <h2 className="text-white text-start">
+                      <div className="w-full relative bg-[#222629]  flex flex-col justify-center  py-5 px-3 md:rounded-md rounded-b-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] md:mt-5">
+                       <h2 className="text-white md:text-start text-center md:mb-0 mb-3">
                         NOTES
                        </h2>
                        <div>
@@ -99,13 +99,13 @@ const Withdraw = () => {
       </section>
    {/* withdrawhistroy tabel */}
    <div className="container mx-auto md:px-3 px-4">
-  <div className="bg-[#222629] p-6 rounded-lg shadow-md">
-    <h2 className="text-lg font-bold text-white mb-4">Withdraw History</h2>
+   <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1">Withdraw History:</h2>
+  <div className="bg-white shadow-md rounded-lg overflow-hidden">
     
     {/* Ensure table is scrollable */}
     <div className="relative overflow-x-auto">
     <table className="w-full text-sm text-left rtl:text-right text-white">
-        <thead className="border-b border-gray-600 md:text-base text-sm bg-gray-900 text-center">
+        <thead className="border-b  md:text-base text-sm bg-gray-900 text-center">
           <tr>
             <th scope="col" className="md:px-6 px-3 py-3">ID</th>
             <th scope="col" className="md:px-6 px-3 py-3">Status</th>
@@ -116,14 +116,14 @@ const Withdraw = () => {
         </thead>
         <tbody>
           {depositHistory.map((deposit) => (
-            <tr key={deposit.id} className="border-b border-gray-700 text-center md:text-base text-sm">
-              <th scope="row" className="md:px-6 px-4 py-4 font-medium text-white whitespace-nowrap">
+            <tr key={deposit.id} className="border-b  text-center md:text-base text-sm">
+              <th scope="row" className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-900">
                 {deposit.id}
               </th>
-              <td className="md:px-6 px-3 py-4">{deposit.status}</td>
-              <td className="md:px-6 px-3 py-4">{deposit.amount} USD</td>
-              <td className="md:px-6 px-3 py-4">{deposit.paymentmethod}</td>
-              <td className="md:px-6 px-3 py-4">{deposit.date}</td>
+              <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.status}</td>
+              <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.amount} USD</td>
+              <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.paymentmethod}</td>
+              <td className="md:px-6 px-3 py-4 whitespace-nowrap text-sm text-gray-500">{deposit.date}</td>
             </tr>
           ))}
         </tbody>

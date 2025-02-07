@@ -5,6 +5,7 @@ import Withdraw from "./Menu/Withdraw";
 import Dashboardheader from "../../layouts/Dahboardheader";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import Setting from "./Menu/Setting";
 
 
 
@@ -32,6 +33,7 @@ const Home = () => {
         {activeSection === "dashboard" && <Dashboard />}
           {activeSection === "leaderboard" && <Leaderboard />}
           {activeSection === "withdraw" && <Withdraw />}
+          {activeSection === "settings" && <Setting/>}
   </Dashboardheader>
   );
 };

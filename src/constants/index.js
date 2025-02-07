@@ -20,15 +20,10 @@ import cwallet from "../assets/Images/withdraw/cwallet.png?format=webp";
 import faucet1 from "../assets/Images/withdraw/faucetpay.webp";
 import payeer1 from "../assets/Images/withdraw/payeer1.png?format=webp";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
-import { FaBitcoin } from "react-icons/fa6";
-import { FaBuysellads,FaUser } from "react-icons/fa";
-import { MdLeaderboard } from "react-icons/md";
+import { FaBuysellads,FaUser,FaTelegram,FaYoutube  } from "react-icons/fa";
+import { MdLeaderboard,MdAccountBalanceWallet,MdOutlineSupportAgent } from "react-icons/md";
 import { PiHandWithdrawFill } from "react-icons/pi";
-import { MdOutlineSupportAgent } from "react-icons/md";
-import { MdAccountBalanceWallet } from "react-icons/md";
-import { SlEnergy } from "react-icons/sl";
-import { FaUsers } from "react-icons/fa6";
-import { FaHandHoldingDollar } from "react-icons/fa6";
+import { FaUsers,FaHandHoldingDollar,FaInstagram ,FaBitcoin } from "react-icons/fa6";
 
 export const navlinks = [
   {
@@ -213,13 +208,14 @@ export const menuitem = [
   {
     title: "Settings",
     icon: FaUser,
+    link: "/user/settings"
   }
 ];
 
 export const useraccount =[
   {
     title: "My Account",
-    link: "/user/profile",
+    link: "/user/settings",
   },
   {
     title: "Logout",
@@ -242,8 +238,9 @@ export const userDetails =[
 export const dashboardStats = [
   { title: "Account Balance", value: "0 Token" , icon: FaHandHoldingDollar },
   { title: "Advertiser Balance", value: "0 Token" , icon: MdAccountBalanceWallet},
-  { title: "Energy", value: 0 , icon: SlEnergy },
-  { title: "Referrals", value: 0 , icon: FaUsers },
+  { title: "Referrals", value: "0" , icon: FaUsers },
+  { title: "Social Media" , icon1:FaTelegram, icon2:FaYoutube , icon3:FaInstagram },
+  
 ];
 
 // withdraw Notes

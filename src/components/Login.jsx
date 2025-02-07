@@ -98,7 +98,7 @@ const handleSignUp = (e) => {
           />
         </div>
         <div>
-          <button type="submit" className="main-btn w-full">
+          <button type="submit" className="main-btn w-full rounded-2xl">
             Reset Password
           </button>
         </div>
