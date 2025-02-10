@@ -238,8 +238,7 @@ export const userDetails =[
 export const dashboardStats = [
   { title: "Account Balance", value: "0 Token" , icon: FaHandHoldingDollar },
   { title: "Advertiser Balance", value: "0 Token" , icon: MdAccountBalanceWallet},
-  { title: "Referrals", value: "0" , icon: FaUsers },
-  { title: "Social Media" , icon1:FaTelegram, icon2:FaYoutube , icon3:FaInstagram },
+  { title: "Referrals", value: "0" , icon: FaUsers }
   
 ];
 

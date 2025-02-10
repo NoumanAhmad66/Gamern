@@ -113,7 +113,10 @@ p {
 }
 
 .main-btn {
-  padding: 12px 18px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 18px;
+  padding-right: 18px;
   background: linear-gradient(
     to right,
     #2f8f02 0%,

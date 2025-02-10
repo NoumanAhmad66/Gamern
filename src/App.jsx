@@ -15,6 +15,7 @@ import Dashboardheader from "./layouts/Dahboardheader.jsx";
 import PTC from "./pages/Home/Menu/Advertise/PTC.jsx";
 import CreateTask from "./pages/Home/Menu/Advertise/CreateTask.jsx";
 import Referral from "./pages/Home/Menu/Earn/Referral";
+import PTCADS from "./pages/Home/Menu/Earn/PTCADS";
 
 
 
@@ -55,6 +56,8 @@ const App = () => {
         <Route path="/user/ptc-ads" element={<OtherLayout><PTC/></OtherLayout>}/>
         <Route path="/user/create-task" element={<OtherLayout><CreateTask/></OtherLayout>}/>
         <Route path="/user/referral" element={<OtherLayout><Referral/></OtherLayout>}/>
+        <Route path="/user/ptc" element={<OtherLayout><PTCADS/></OtherLayout>}/>
+
       </Routes>
     </Router>
   );

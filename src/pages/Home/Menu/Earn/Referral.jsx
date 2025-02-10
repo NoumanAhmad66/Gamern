@@ -9,7 +9,7 @@ const Referral = () => {
   );
 
   // Dummy referral card data
-  const referralLink = "https://example.com/referral/ABC123";
+  const referralLink = "ABC123";
   const referralCommission = 25.5; // Referral commission amount
 
   // Dummy referrals data for the table
@@ -29,17 +29,16 @@ const Referral = () => {
   };
 
   return (
-    <div className="bg-[#F5F7FB] md:py-5 pb-5  md:px-2">
+    <div className="bg-[#F5F7FB] md:py-5 pb-5  md:px-2 h-screen">
       {/* Referral Card */}
       <section className="md:mx-2">
-        <div className="bg-[#222629] text-white p-6 md:rounded-lg rounded-b-lg shadow-md mb-8">
-          <h2 className="md:text-2xl text-lg font-bold text-white mb-5 ml-1 text-center">
-            Referral History
-          </h2>
-          <div className="mb-8">
-            <label className="block text-sm font-medium mb-1">
+      <div className="container mx-auto md:px-3 px-4 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-6 gap-2 md:py-5">
+          <div className="bg-[#222629] flex flex-col justify-between py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
+           
+           <h3 className="text-slate-400 md:mb-0 mb-2">
               Referral Link
-            </label>
+            </h3>
             <div className="flex items-center space-x-2">
               <input
                 type="text"
@@ -54,11 +53,12 @@ const Referral = () => {
                 Copy
               </button>
             </div>
+          
+          
           </div>
-          <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
-              <div className="flex gap-7">
-                <div className="flex flex-wrap justify-around gap-1">
+            <div className="bg-[#222629] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
+              <div className="flex justify-between">
+                <div className="flex">
                   {referralStat?.icon && (
                     <referralStat.icon className="text-[#32e30e] text-5xl" />
                   )}
@@ -69,42 +69,45 @@ const Referral = () => {
                     {referralStat.title}
                   </h3>
                   {referralStat.value && (
-                    <p className="text-slate-900">{referralStat.value}</p>
+                    <p className="text-right">{referralStat.value}</p>
                   )}
                 </div>
               </div>
             </div>
             
-              <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
-                <div className="flex gap-7">
+              <div className="bg-[#222629] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
+                <div className="flex  justify-between">
+                  <div className="flex">
                   <FaMoneyCheckAlt className="text-[#32e30e] text-5xl" />
-                  <div className="flex flex-col text-left">
-                    <h3 className="text-slate-600 md:mb-0 mb-2">
-                      Referral Commission
+                  </div>
+                  <div className="flex flex-col">
+                    <h3 className="text-slate-600 md:mb-0 mb-2 text-right">
+                      Referral commission
                     </h3>
-                    <p className="text-slate-900">
+                    <p className="text-right">
                       ${referralCommission.toFixed(2)}
                     </p>
                   </div>
                 </div>
               </div>
                
-              <div className="bg-[#F5F7FB] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-lg cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0 text-center">
+              <div className="bg-[#222629] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-xl  hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0 text-center">
           <p className="mt-2 text-sm text-slate-600">
-              Claim your commission to increase your earnings.
+              Claim & increase your earnings.
             </p>
             <button className="main-btn rounded-md  text-white">
-              Claim Referral Commission
+              Claim Commission
             </button>
             
           </div>
           </div>
         </div>
+       
       </section>
       {/* Referral Table */}
       <div className="container mx-auto md:px-3 px-4 ">
-        <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1">
-          Referral History
+        <h2 className="md:text-2xl text-lg font-bold text-gray-900 mb-4 ml-1 mt-4">
+          Referral History List
         </h2>
         <div className="bg-white shadow-lg shadow-[#0e23e36c]  rounded-lg overflow-hidden border-b-4  border-[#2f8f02]">
           {/* Ensure table is scrollable */}
