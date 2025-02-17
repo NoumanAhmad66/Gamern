@@ -25,6 +25,12 @@ import { MdLeaderboard,MdAccountBalanceWallet,MdOutlineSupportAgent } from "reac
 import { PiHandWithdrawFill } from "react-icons/pi";
 import { FaUsers,FaHandHoldingDollar,FaInstagram ,FaBitcoin } from "react-icons/fa6";
 
+
+export const weblogo = [
+  {
+    name:"GAMERN"
+  }
+]
 export const navlinks = [
   {
     label: "Home",
@@ -217,10 +223,6 @@ export const useraccount =[
     title: "My Account",
     link: "/user/settings",
   },
-  {
-    title: "Logout",
-    link: "/user/logout",
-  },
 
 ]
 // user detail
@@ -236,8 +238,8 @@ export const userDetails =[
 ]
 
 export const dashboardStats = [
-  { title: "Account Balance", value: "0 Token" , icon: FaHandHoldingDollar },
-  { title: "Advertiser Balance", value: "0 Token" , icon: MdAccountBalanceWallet},
+  { title: "Account Balance", value: "0 Token" , icon: MdAccountBalanceWallet},
+  { title: "Today Oppertunity", value: "100000000 Token" ,  icon: FaHandHoldingDollar},
   { title: "Referrals", value: "0" , icon: FaUsers }
   
 ];

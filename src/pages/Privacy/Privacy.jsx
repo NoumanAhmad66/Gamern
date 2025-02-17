@@ -4,7 +4,7 @@ import Baselayout from "../../layouts/Template/Baselayout"
 const Privacy = () => {
   return (
     <>
-    <section >
+    <section className="h-screen">
     <Baselayout/>
     </section>
     

@@ -5,19 +5,18 @@ import { FaMessage } from "react-icons/fa6";
 import { IoEye } from "react-icons/io5";
 import JoditEditor from "jodit-react";
 import { FaPlay, FaPause, FaEdit, FaLink } from "react-icons/fa";
-import WalletForm from "../../../../components/WalletForm";
 
 const CreateTask = () => {
   const editor = useRef(null);
   const [taskName, setTaskName] = useState("");
   const [proofRequired, setProofRequired] = useState(false);
   const [total, setTotal] = useState(1);
-  const [taskFrequency, setTaskFrequency] = useState("");
-  const [category, setCategory] = useState("");
+  // const [taskFrequency, setTaskFrequency] = useState("");
+  // const [category, setCategory] = useState("");
   const [costPerExample, setCostPerExample] = useState(0.01);
   const [maxApprovalTime, setMaxApprovalTime] = useState(6);
   const [taskDescription, setTaskDescription] = useState("");
-  const [thumbnail, setThumbnail] = useState(null);
+  // const [thumbnail, setThumbnail] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [isEditing, setIsEditing] = useState(null);
   const [openWallet, setOpenWallet] = useState(false);
@@ -30,12 +29,12 @@ const CreateTask = () => {
       taskName,
       proofRequired,
       total,
-      taskFrequency,
-      category,
+      // taskFrequency,
+      // category,
       costPerExample,
       maxApprovalTime,
       taskDescription,
-      thumbnail,
+      // thumbnail,
       completedTasks: 0,
       isRunning: false,
     };
@@ -70,24 +69,24 @@ const CreateTask = () => {
     setTaskName("");
     setProofRequired(false);
     setTotal(1);
-    setTaskFrequency("");
-    setCategory("");
+    // setTaskFrequency("");
+    // setCategory("");
     setCostPerExample(0.01);
     setMaxApprovalTime(6);
     setTaskDescription("");
-    setThumbnail(null);
+    // setThumbnail(null);
   };
 
   const handleEdit = (task) => {
     setTaskName(task.taskName);
     setProofRequired(task.proofRequired);
     setTotal(task.total);
-    setTaskFrequency(task.taskFrequency);
-    setCategory(task.category);
+    // setTaskFrequency(task.taskFrequency);
+    // setCategory(task.category);
     setCostPerExample(task.costPerExample);
     setMaxApprovalTime(task.maxApprovalTime);
     setTaskDescription(task.taskDescription);
-    setThumbnail(task.thumbnail);
+    // setThumbnail(task.thumbnail);
     setIsEditing(task.id);
     // Scroll to the top smoothly
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -130,7 +129,7 @@ const CreateTask = () => {
             {/* Balance & Deposit Button */}
             <div className="flex justify-between mb-4">
               <span className="main-btn text-white px-3 py-1 rounded-md">
-                Balance: 0 $
+                Available Tokens: 0 
               </span>
               <Link
                 to="/user/deposit"
@@ -158,26 +157,32 @@ const CreateTask = () => {
                 </div>
               </div>
               {/* Proof */}
-              <div>
+              <div className="flex justify-between">
+              <div className="w-[45%]">
                 <label className="text-white block mb-1">Proof Required</label>
                 <div className="flex">
                   <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
                     <FaMessage className="text-2xl text-[#32e30e] " />
                   </span>
-                  <input
+                  <select
                     type="text"
                     name="Proof Required"
                     checked={proofRequired}
                     onChange={(e) => setProofRequired(e.target.checked)}
                     className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
                     required
-                  ></input>
+                  >
+                    <option value="" disabled>
+                      -- Select --
+                    </option>
+                    <option>Text</option>
+                    <option>Image</option>
+                    <option>Both</option>
+                  </select>
                 </div>
               </div>
-              {/* Total */}
-              <div className="flex justify-between">
-                <div className="w-[45%]">
-                  <label className="text-white block mb-1">Total</label>
+              <div className="w-[45%]">
+                  <label className="text-white block mb-1">Total Worker</label>
                   <div className="flex">
                     <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
                       <IoEye className="text-2xl text-[#32e30e] " />
@@ -189,12 +194,18 @@ const CreateTask = () => {
                       placeholder="Maximum number of tasks can be created"
                       value={total}
                       onChange={(e) => setTotal(e.target.value)}
+                      disabled={isEditing !== null}
                       className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
                       required
                     />
                   </div>
                 </div>
-                <div className="w-[45%]">
+                </div>
+              {/* Total */}
+              <div className="flex justify-between">
+                
+              {/* Task frequency */}
+                {/* <div className="w-[45%]">
                   <label className="text-white block mb-1">
                     Task Frequency
                   </label>
@@ -211,10 +222,10 @@ const CreateTask = () => {
                     <option>Once every day</option>
                     <option>Once every 3 days</option>
                   </select>
-                </div>
+                </div> */}
               </div>
               {/* Category/type */}
-              <div className="flex justify-between">
+              {/* <div className="flex justify-between">
                 <div className="w-full">
                   <label className="text-white block mb-1">Category</label>
                   <select
@@ -232,7 +243,7 @@ const CreateTask = () => {
                     <option>Other</option>
                   </select>
                 </div>
-              </div>
+              </div> */}
               {/* Cost for each complete */}
               <label className="text-white block mb-1">
                 Cost for each Task
@@ -243,10 +254,11 @@ const CreateTask = () => {
                 </span>
                 <input
                   type="number"
-                  min="0.01"
+                  min="1"
                   step="0.01"
                   value={costPerExample}
                   onChange={(e) => setCostPerExample(e.target.value)}
+                  disabled={isEditing !== null}
                   className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
                 />
               </div>
@@ -276,7 +288,9 @@ const CreateTask = () => {
                   at {total} Total
                 </p>
               </div>
+              
               {/* Choose file */}
+              {/* <div>
               <input
                 type="file"
                 onChange={(e) => setThumbnail(e.target.files[0])}
@@ -287,6 +301,7 @@ const CreateTask = () => {
                 more. Do not use this box for proof examples. Image ratio of 1:1
                 will display best, or square images.
               </p>
+              </div> */}
 
               {/* Editor */}
               {/* Rich Text Editor */}
@@ -317,7 +332,7 @@ const CreateTask = () => {
           {tasks.map((task) => (
             <div key={task.id} className="bg-gray-800 p-4 rounded-md shadow-lg ">
               <h3 className="text-white text-lg font-bold text-start">{task.taskName}</h3>
-              <p className="text-[#32e30e] text-start">Category: {task.category}</p>
+              {/* <p className="text-[#32e30e] text-start">Category: {task.category}</p> */}
               <p className="text-white text-start">
                 Completed: {task.completedTasks} / {task.total}
               </p>

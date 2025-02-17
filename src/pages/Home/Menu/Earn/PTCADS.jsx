@@ -113,16 +113,27 @@ const PTCADS = () => {
 
   const claimReward = () => {
     if (timeLeft === 0 && currentAd) {
-      const earnedCoins = extractCoinsFromDuration(currentAd.duration); // Get coins/view
-      const newTotal = totalCoins + earnedCoins; // Add to total
+      const earnedCoins = extractCoinsFromDuration(currentAd.duration);
+      const newTotal = totalCoins + earnedCoins;
+      
+      setTotalCoins(newTotal);
+      localStorage.setItem("totalCoins", JSON.stringify(newTotal));
   
-      setTotalCoins(newTotal); // Update state
-      localStorage.setItem("totalCoins", newTotal); // Save to localStorage
+      const storedTasks = JSON.parse(localStorage.getItem("task")) || [];
+      const updatedTasks = storedTasks.map((task) =>
+        task.id === currentAd.id && task.remainingViews > 0
+          ? { ...task, remainingViews: task.remainingViews - 1, budget: task.budget - earnedCoins }
+          : task
+      );
   
-      alert(`🎉 Reward Claimed! You earned ${earnedCoins} coins.`);
+      localStorage.setItem("task", JSON.stringify(updatedTasks)); // Save updated tasks
+      
       setCurrentAd(null);
+      setTasks(updatedTasks); // Update state with new tasks
+      alert(`🎉 Reward Claimed! You earned ${earnedCoins} coins.`);
     }
   };
+  
 
   return (
     <div className="bg-[#F5F7FB] py-5  md:px-2">

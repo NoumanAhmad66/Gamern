@@ -63,7 +63,6 @@ const Sidebar = ({ isSidebarOpen,activeSection }) => {
                         <li key={subIndex}>
                           <Link
                             to={subItem.link}
-                            onClick={() => toggleMenu(false)}
                             className={
                               location.pathname === subItem.link
                                 ? "text-[#32e30e] block px-4 py-2 text-sm"

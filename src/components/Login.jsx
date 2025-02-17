@@ -2,61 +2,151 @@ import { useState } from "react";
 import { FaUserGroup } from "react-icons/fa6";
 import { MdEmail,MdPassword } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import { API } from "../Hooks/config";
+import { useContext } from "react";
+import { AuthContext } from "./AuthContext"; 
 
 const Login = ({ showLogin, hideloginform, }) => {
   const [selectedRole, setSelectedRole] = useState(null);
   const [resetPassword, setResetPassword] = useState(false);
-  const [users, setUsers] = useState([]); // Temporary user storage
+  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const obj = Object.fromEntries(formData.entries());
 
-    console.log(obj);
+    try {
+      // Step 1: Check if the email exists
+      const emailCheckResponse = await fetch(
+        `${API.GAMRNAPI}users?filters[email][$eq]=${obj.email}`,
+        {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        }
+      );
 
-    // Mock user validation
-    const users = [{ email: "123@gmail.com", password: "123" }];
+      const users = await emailCheckResponse.json();
 
-   // Check if the user exists
-   const userExists = users.some(
-    (user) => user.email === obj.email && user.password === obj.password
-  );
+      if (!users || users.length === 0) {
+        alert("No account found with this email. Please create an account.");
+        return;
+      }
 
-  if (userExists) {
-    navigate("/user/dashboard");
-    hideloginform();
-  } else {
-    alert("Invalid email or password.");
-  }
-};
-const handleSignUp = (e) => {
+      // Step 2: Email exists, now check password
+      const response = await fetch(`${API.GAMRNAPI}auth/local`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          identifier: obj.email,
+          password: obj.password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Login successful!");
+        localStorage.setItem("token", data.jwt);
+        login(data.jwt); // Update AuthContext state
+        navigate("/user/dashboard");
+        hideloginform();
+      } else {
+        alert("Incorrect password. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error logging in:", error);
+      alert("An error occurred. Please try again.");
+    }
+  };
+
+  
+  
+  
+  
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const obj = Object.fromEntries(formData.entries());
+    const extractedUsername = obj.email.split("@")[0];
+
+    const requestBody = {
+      username: extractedUsername,
+      email: obj.email,
+      password: obj.password,
+     
+    };
+
+    console.log("Signup Request Body:", JSON.stringify(requestBody)); // Check before sending
+
+    try {
+      const response = await fetch(`${API.GAMRNAPI}auth/local/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      const data = await response.json();
+      console.log("Signup Response:", data); // Check the full response
+
+      if (response.ok) {
+        alert("Sign-up successful!");
+        // ... any other actions after successful signup
+      } else {
+        // Improved Error Handling (Crucial):
+        if (data.error) {
+          console.error("Strapi Error:", data.error); // Log the full error object
+          alert(data.error.message || "Sign-up failed.");
+        } else if (data.message) {  // Check for Strapi messages
+          console.error("Strapi Message:", data.message);
+          alert(data.message || "Sign-up failed.");
+        } else {
+          console.error("Signup failed:", data); // Log the full response data
+          alert("Sign-up failed. Check console for details.");
+        }
+      }
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert("An error occurred. Please try again.");
+    }
+  };
+  
+  
+  
+
+const handleResetPassword = async (e) => {
   e.preventDefault();
   const formData = new FormData(e.target);
   const obj = Object.fromEntries(formData.entries());
 
-  // Check if email is already registered
-  const userExists = users.some((user) => user.email === obj.email);
-  if (userExists) {
-    alert("Email is already registered. Please login.");
-    return;
+  try {
+    const response = await fetch(`${API.GAMRNAPI}auth/forgot-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: obj.email }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert("A password reset email has been sent to your email address.");
+      setResetPassword(false); // Close the reset password form
+    } else {
+      alert(data.message || "Failed to send password reset email.");
+    }
+  } catch (error) {
+    console.error("Error resetting password:", error);
+    alert("An error occurred. Please try again.");
   }
-
-  // Add new user to the users array
-  setUsers((prevUsers) => [...prevUsers, obj]);
-  alert("Account created successfully! Please login.");
-  setSelectedRole(false); // Switch to login mode
 };
-  const handleResetPassword = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const obj = Object.fromEntries(formData.entries());
 
-    console.log("Reset password for:", obj.email);
-    alert("A reset password link has been sent to your email.");
-    setResetPassword(false); // Close Reset Password form
-  };
 
   return (
     <>
@@ -126,9 +216,9 @@ const handleSignUp = (e) => {
               <FaUserGroup className="absolute left-2 top-[0.6rem]  z-10 w-4 h-4 text-slate-600" />
               <input
                 id="username"
-                name="name"
+                name="username"
                 type="name"
-                placeholder="User Name"
+                placeholder="Full Name"
                 required
                 autoComplete="name"
                 className="block w-full rounded-md bg-slate-200 ps-7 pe-3 py-1.5 placeholder:text-black focus:outline focus:outline-green-600 sm:text-sm/6 drop-shadow-lg"

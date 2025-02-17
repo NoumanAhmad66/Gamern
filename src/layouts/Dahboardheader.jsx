@@ -61,7 +61,7 @@ const Dashboardheader = ({activeSection, children}) => {
           <Profile />
         </nav>
 
-        <main className="flex-1 lg:overflow-auto ">
+        <main className="flex-1 h-screen">
         {children}
         </main>
       </div>
