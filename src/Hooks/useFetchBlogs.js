@@ -12,7 +12,10 @@ const useFetchBlogs = (apiUrl) => {
       try {
         const response = await fetch(apiUrl);
         const data = await response.json();
-        if (data?.data) {
+        console.log("Full API Response:", data);
+        if (Array.isArray(data)) {
+          setBlogs(data);
+        } else if (data?.data) {
           setBlogs(data.data);
         } else {
           throw new Error("No blog data found");

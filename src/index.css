@@ -67,7 +67,7 @@ h2 {
   font-weight: 600 !important;
   font-size: 1.25rem ;
   font-family: var(--primary-font) !important;
-  color: var(--black-color) ;
+  color: var(--black-color);
   margin-bottom: 1.125rem;
 }
 h3 {

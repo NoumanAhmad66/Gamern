@@ -9,11 +9,11 @@ import { FaPlay, FaPause, FaEdit, FaLink } from "react-icons/fa";
 const CreateTask = () => {
   const editor = useRef(null);
   const [taskName, setTaskName] = useState("");
-  const [proofRequired, setProofRequired] = useState(false);
+  const [proofRequired, setProofRequired] = useState("");
   const [total, setTotal] = useState(1);
   // const [taskFrequency, setTaskFrequency] = useState("");
   // const [category, setCategory] = useState("");
-  const [costPerExample, setCostPerExample] = useState(0.01);
+  const [costPerToken, setCostPerToken] = useState(500);
   const [maxApprovalTime, setMaxApprovalTime] = useState(6);
   const [taskDescription, setTaskDescription] = useState("");
   // const [thumbnail, setThumbnail] = useState(null);
@@ -24,38 +24,42 @@ const CreateTask = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Create the new task data
     const taskData = {
-      id: Date.now(),
+      id: isEditing !== null ? isEditing : Date.now(), // If editing, keep the old id
       taskName,
       proofRequired,
       total,
-      // taskFrequency,
-      // category,
-      costPerExample,
+      costPerToken,
       maxApprovalTime,
       taskDescription,
-      // thumbnail,
       completedTasks: 0,
       isRunning: false,
     };
+
+    // Load existing tasks from localStorage
     const existingTasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-    // Add new task to the existing tasks
-    const updatedTasks = [...existingTasks, taskData];
-
-    // Save back to localStorage
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    let updatedTasks;
 
     if (isEditing !== null) {
-      // Update existing task
-      setTasks(tasks.map((task) => (task.id === isEditing ? taskData : task)));
+      // Update the task: map over existing tasks and replace the one with matching id
+      updatedTasks = existingTasks.map((task) =>
+        task.id === isEditing ? taskData : task
+      );
       setIsEditing(null);
     } else {
-      // Add new task
-      setTasks([...tasks, taskData]);
+      // Add a new task
+      updatedTasks = [...existingTasks, taskData];
     }
 
-    // Reset Form
+    // Save the updated tasks array back to localStorage
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+
+    // Update the state
+    setTasks(updatedTasks);
+
+    // Reset the form
     resetForm();
   };
 
@@ -64,14 +68,13 @@ const CreateTask = () => {
     const storedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
     setTasks(storedTasks);
   }, []);
-
   const resetForm = () => {
     setTaskName("");
-    setProofRequired(false);
+    setProofRequired("");
     setTotal(1);
     // setTaskFrequency("");
     // setCategory("");
-    setCostPerExample(0.01);
+    setCostPerToken(1);
     setMaxApprovalTime(6);
     setTaskDescription("");
     // setThumbnail(null);
@@ -83,7 +86,7 @@ const CreateTask = () => {
     setTotal(task.total);
     // setTaskFrequency(task.taskFrequency);
     // setCategory(task.category);
-    setCostPerExample(task.costPerExample);
+    setCostPerToken(task.costPerToken);
     setMaxApprovalTime(task.maxApprovalTime);
     setTaskDescription(task.taskDescription);
     // setThumbnail(task.thumbnail);
@@ -115,7 +118,6 @@ const CreateTask = () => {
     setTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   };
-  
 
   return (
     <>
@@ -129,7 +131,7 @@ const CreateTask = () => {
             {/* Balance & Deposit Button */}
             <div className="flex justify-between mb-4">
               <span className="main-btn text-white px-3 py-1 rounded-md">
-                Available Tokens: 0 
+                Available Tokens: 0
               </span>
               <Link
                 to="/user/deposit"
@@ -158,30 +160,31 @@ const CreateTask = () => {
               </div>
               {/* Proof */}
               <div className="flex justify-between">
-              <div className="w-[45%]">
-                <label className="text-white block mb-1">Proof Required</label>
-                <div className="flex">
-                  <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
-                    <FaMessage className="text-2xl text-[#32e30e] " />
-                  </span>
-                  <select
-                    type="text"
-                    name="Proof Required"
-                    checked={proofRequired}
-                    onChange={(e) => setProofRequired(e.target.checked)}
-                    className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
-                    required
-                  >
-                    <option value="" disabled>
-                      -- Select --
-                    </option>
-                    <option>Text</option>
-                    <option>Image</option>
-                    <option>Both</option>
-                  </select>
+                <div className="w-[45%]">
+                  <label className="text-white block mb-1">
+                    Proof Required
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
+                      <FaMessage className="text-2xl text-[#32e30e] " />
+                    </span>
+                    <select
+                      name="Proof Required"
+                      value={proofRequired}
+                      onChange={(e) => setProofRequired(e.target.value)}
+                      className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
+                      required
+                    >
+                      <option value="" disabled>
+                        -- Select --
+                      </option>
+                      <option value="Text">Text</option>
+                      <option value="Image">Image</option>
+                      <option value="Both">Both</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
-              <div className="w-[45%]">
+                <div className="w-[45%]">
                   <label className="text-white block mb-1">Total Worker</label>
                   <div className="flex">
                     <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
@@ -200,11 +203,10 @@ const CreateTask = () => {
                     />
                   </div>
                 </div>
-                </div>
+              </div>
               {/* Total */}
               <div className="flex justify-between">
-                
-              {/* Task frequency */}
+                {/* Task frequency */}
                 {/* <div className="w-[45%]">
                   <label className="text-white block mb-1">
                     Task Frequency
@@ -246,7 +248,7 @@ const CreateTask = () => {
               </div> */}
               {/* Cost for each complete */}
               <label className="text-white block mb-1">
-                Cost for each Task
+                Token for each Task
               </label>
               <div className="flex">
                 <span className="inline-flex items-center px-3 bg-transparent border rounded-e-0 border-gray-600 border-e-0 rounded-s-md">
@@ -254,11 +256,9 @@ const CreateTask = () => {
                 </span>
                 <input
                   type="number"
-                  min="1"
-                  step="0.01"
-                  value={costPerExample}
-                  onChange={(e) => setCostPerExample(e.target.value)}
-                  disabled={isEditing !== null}
+                  value={costPerToken}
+                  onChange={(e) => setCostPerToken(e.target.value)}
+                  disabled
                   className="w-full p-2 rounded-e-md bg-gray-800 text-white border border-gray-600"
                 />
               </div>
@@ -283,12 +283,12 @@ const CreateTask = () => {
                 <p>
                   Task Cost:{" "}
                   <span className="text-[#32e30e]">
-                    ${(costPerExample * total).toFixed(3)}
+                    {(costPerToken * total).toFixed(3)}
                   </span>{" "}
                   at {total} Total
                 </p>
               </div>
-              
+
               {/* Choose file */}
               {/* <div>
               <input
@@ -328,85 +328,90 @@ const CreateTask = () => {
 
         {/* Task managment card */}
         <div className="container mx-auto px-3">
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tasks.map((task) => (
-            <div key={task.id} className="bg-gray-800 p-4 rounded-md shadow-lg ">
-              <h3 className="text-white text-lg font-bold text-start">{task.taskName}</h3>
-              {/* <p className="text-[#32e30e] text-start">Category: {task.category}</p> */}
-              <p className="text-white text-start">
-                Completed: {task.completedTasks} / {task.total}
-              </p>
-              <p className="text-white text-start">
-                Status:{" "}
-                {task.completedTasks >= task.total ? "Completed" : "Pending"}
-              </p>
-              <div className="flex items-center justify-between mb-3">
-              <p className="text-[#32e30e] text-start mb-0">
-                Remaining Balance: $
-                {(task.costPerExample * task.total).toFixed(2)}
-              </p>
-              <button
-             onClick={() => setOpenWallet(!openWallet)}
-            className="text-white bg-[#32e30e] p-1 rounded-md text-sm font-semibold"
-          >
-            {openWallet ? "Close" : "Deposit"}
-          </button>
-              </div>
-             
-              {/* Edit or play&pause task */}
-              <div className="flex items-center justify-between mt-4">
-                <button
-                  onClick={() => toggleTaskStatus(task.id)}
-                  className="text-white bg-[#32e30e] p-2 rounded-md"
-                >
-                  {task.isRunning ? <FaPause /> : <FaPlay />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleEdit(task)}
-                  className="text-white bg-[#32e30e] p-2 rounded-md"
-                >
-                  <FaEdit />
-                </button>
-              </div>
-              {/* Task Delete */}
-              <div className="flex justify-center mt-5">
-              <button
-        className="main-btn rounded w-full"
-        onClick={() => handleDelete(task.id)}
-      >
-        Delete
-      </button>
-              </div>
-              {/* Add Payment */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {tasks.map((task) => (
               <div
-            className={`transition-all duration-500 overflow-hidden ${
-              openWallet  ? "max-h-[500px] mt-4" : "max-h-0"
-            }`}
-          >
-            <div>
-            <label className="block text-white">Amount (Minimum 0.5 USD)</label>
-            <input
-        type="number"
-        min="0.5"
-            step="0.000001"
-            value={amount}
-            onChange={(e) => setAmount(parseFloat(e.target.value))}
-       
-      
-        className="w-full p-3 border border-gray-300 rounded-md focus:outline focus:outline-green-600 shadow-md text-slate-600"
-      />
-            </div>
-            <button
-          onClick={handleDeposit}
-          className="main-btn w-[40%] mx-auto mt-4 rounded-xl"
-        >
-          ADD
-        </button>
-           </div>
-            </div>
-          ))}
-        </div>
+                key={task.id}
+                className="bg-gray-800 p-4 rounded-md shadow-lg "
+              >
+                <h3 className="text-white text-lg font-bold text-start">
+                  {task.taskName}
+                </h3>
+                {/* <p className="text-[#32e30e] text-start">Category: {task.category}</p> */}
+                <p className="text-white text-start">
+                  Completed: {task.completedTasks} / {task.total}
+                </p>
+                <p className="text-white text-start">
+                  Status:{" "}
+                  {task.completedTasks >= task.total ? "Completed" : "Pending"}
+                </p>
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-[#32e30e] text-start mb-0">
+                    Remaining Balance:{" "}
+                    {(task.costPerToken * task.total).toFixed(2)}
+                  </p>
+                  <button
+                    onClick={() => setOpenWallet(!openWallet)}
+                    className="text-white bg-[#32e30e] p-1 rounded-md text-sm font-semibold"
+                  >
+                    {openWallet ? "Close" : "Deposit"}
+                  </button>
+                </div>
+
+                {/* Edit or play&pause task */}
+                <div className="flex items-center justify-between mt-4">
+                  <button
+                    onClick={() => toggleTaskStatus(task.id)}
+                    className="text-white bg-[#32e30e] p-2 rounded-md"
+                  >
+                    {task.isRunning ? <FaPause /> : <FaPlay />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(task)}
+                    className="text-white bg-[#32e30e] p-2 rounded-md"
+                  >
+                    <FaEdit />
+                  </button>
+                </div>
+                {/* Task Delete */}
+                <div className="flex justify-center mt-5">
+                  <button
+                    className="main-btn rounded w-full"
+                    onClick={() => handleDelete(task.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+                {/* Add Payment */}
+                <div
+                  className={`transition-all duration-500 overflow-hidden ${
+                    openWallet ? "max-h-[500px] mt-4" : "max-h-0"
+                  }`}
+                >
+                  <div>
+                    <label className="block text-white">
+                      Amount (Minimum 0.5 USD)
+                    </label>
+                    <input
+                      type="number"
+                      min="0.5"
+                      step="0.000001"
+                      value={amount}
+                      onChange={(e) => setAmount(parseFloat(e.target.value))}
+                      className="w-full p-3 border border-gray-300 rounded-md focus:outline focus:outline-green-600 shadow-md text-slate-600"
+                    />
+                  </div>
+                  <button
+                    onClick={handleDeposit}
+                    className="main-btn w-[40%] mx-auto mt-4 rounded-xl"
+                  >
+                    ADD
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </>

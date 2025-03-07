@@ -18,6 +18,12 @@ import Referral from "./pages/Home/Menu/Earn/Referral";
 import PTCADS from "./pages/Home/Menu/Earn/PTCADS";
 import { useContext } from "react";
 import {AuthContext} from "./components/AuthContext.jsx"
+import Faucet from "./pages/Home/Menu/Earn/Faucetpages/Faucet.jsx";
+import FaucetConfirmation from "./pages/Home/Menu/Earn/Faucetpages/FaucetConfirmation.jsx";
+import Dailybonus from "./pages/Home/Menu/Earn/Dailybonuspage/Dailybonus.jsx";
+import DailyBonusConfirmation from "./pages/Home/Menu/Earn/Dailybonuspage/DailyBonusConfirmation.jsx";
+import Tasks from "./pages/Home/Menu/Earn/Task/Tasks.jsx";
+import TaskDetail from "./pages/Home/Menu/Earn/Task/TaskDetail.jsx";
 
 
 
@@ -65,6 +71,12 @@ if (isAuthenticated === null) {
           <Route path="/user/create-task" element={<DashboardLayout><CreateTask/></DashboardLayout>} />
           <Route path="/user/referral" element={<DashboardLayout><Referral/></DashboardLayout>} />
           <Route path="/user/ptc" element={<DashboardLayout><PTCADS/></DashboardLayout>} />
+          <Route path="/user/faucet" element={<DashboardLayout><Faucet/></DashboardLayout>} />
+          <Route path="/faucet-confirmation" element={<FaucetConfirmation/>} />
+          <Route path="/user/daily-bonus" element={<DashboardLayout><Dailybonus/></DashboardLayout>} />
+          <Route path="/daily-bonus-confirmation" element={<DailyBonusConfirmation/>} />
+          <Route path="/user/tasks" element={<DashboardLayout><Tasks/></DashboardLayout>} />
+          <Route path="/task-detail/:id" element={<DashboardLayout><TaskDetail/></DashboardLayout>} />
           <Route path="/user/:section" element={<Home />} />
           </>
          ) : (

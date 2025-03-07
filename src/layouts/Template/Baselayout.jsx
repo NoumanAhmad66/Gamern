@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Loader from "../../components/Loadercontent";
 import { API } from "../../Hooks/config";
+import './Base.css'
 
 const BaseLayout = () => {
   const { page } = useParams(); // Get the slug from the URL
@@ -16,20 +17,14 @@ const BaseLayout = () => {
         setError(null);
 
         // Fetch data from the API using the slug
-        const response = await fetch(
-          `${API.GAMRNAPI}pages?filters[slug]=${page}`
-        );
+        const response = await fetch(`${API.GAMRNAPI}pages?slug=${page}`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch data from the API");
         }
 
         const result = await response.json();
-
-        // Extract the relevant data
-        const apiData = result.data || []; // Adjust based on API response structure
-        setFilteredData(apiData.length > 0 ? apiData : null);
-       
+        setFilteredData(result);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -61,9 +56,11 @@ const BaseLayout = () => {
         {filteredData.map((item) => (
           <div key={item.id} className="py-4">
             <h1 className="bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-5xl">
-              {item.Title}
+              {item.title.rendered}
             </h1>
-            <p className="mt-2 text-[#adadad] text-start">{item.pageContent}</p>
+            <div className="mt-2 text-[#adadad] text-start content-container"
+            dangerouslySetInnerHTML={{ __html: item.content.rendered }}
+            ></div>
           </div>
         ))}
       </div>

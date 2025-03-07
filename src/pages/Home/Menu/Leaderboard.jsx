@@ -100,7 +100,7 @@ const Leaderboard = () => {
             </div>
           </div>
           <p className="bg-[#32e30e] px-3 py-1 rounded-full text-sm">
-          #{currentUser.rank?.toLocaleString()} / Your Rank
+          #{currentUser.rank} / Your Rank
           </p>
         </div>
        </div>

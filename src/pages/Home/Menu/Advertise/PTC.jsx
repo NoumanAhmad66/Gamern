@@ -88,7 +88,7 @@ const PTC = () => {
       }
       return task;
     });
-
+ 
     setTasks(updatedTasks);
     setUserTokens(prev => prev - parseInt(addTokens));
     localStorage.setItem("task", JSON.stringify(updatedTasks));

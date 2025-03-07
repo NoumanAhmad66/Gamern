@@ -1,0 +1,10 @@
+.content-container h2 {
+    font-size: 1.5rem;
+    color: #adadad;
+    margin-bottom: 1rem;
+  }
+  .content-container p strong {
+    font-weight: 600;
+    color: #2f8f02;
+    margin-bottom: 1rem;
+  }

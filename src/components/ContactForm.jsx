@@ -101,7 +101,7 @@ const ContactForm = () => {
           </div>
         </div>
         <div className="w-full">
-          <button type="submit" className="main-btn">
+          <button type="submit" className="main-btn rounded-md">
             Submit form
           </button>
         </div>

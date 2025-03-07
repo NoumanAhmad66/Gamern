@@ -83,7 +83,7 @@ const Login = ({ showLogin, hideloginform, }) => {
     console.log("Signup Request Body:", JSON.stringify(requestBody)); // Check before sending
 
     try {
-      const response = await fetch(`${API.GAMRNAPI}auth/local/register`, {
+      const response = await fetch(`${API.GAMRNAPI}users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -92,7 +92,7 @@ const Login = ({ showLogin, hideloginform, }) => {
       });
 
       const data = await response.json();
-      console.log("Signup Response:", data); // Check the full response
+     
 
       if (response.ok) {
         alert("Sign-up successful!");
