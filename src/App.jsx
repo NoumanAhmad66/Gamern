@@ -64,6 +64,8 @@ if (isAuthenticated === null) {
         <Route path="/contact" element={<DefaultLayout><Contact/></DefaultLayout>} />
         <Route path="/:page" element={<DefaultLayout><Baselayout/></DefaultLayout>} />
         {/* if usesr login then route to this */}
+
+        
         {isAuthenticated ? (
           <>
           <Route path="/user/deposit" element={<DashboardLayout><Deposite/></DashboardLayout>} />
@@ -78,6 +80,7 @@ if (isAuthenticated === null) {
           <Route path="/user/tasks" element={<DashboardLayout><Tasks/></DashboardLayout>} />
           <Route path="/task-detail/:id" element={<DashboardLayout><TaskDetail/></DashboardLayout>} />
           <Route path="/user/:section" element={<Home />} />
+          
           </>
          ) : (
           // 🔹 If user is not logged in, redirect to homepage

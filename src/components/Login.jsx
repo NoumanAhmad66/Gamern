@@ -33,8 +33,7 @@ const Login = ({ showLogin, hideloginform, }) => {
         alert("No account found with this email. Please create an account.");
         return;
       }
-
-      // Step 2: Email exists, now check password
+     // Step 2: Email exists, now check password
       const response = await fetch(`${API.GAMRNAPI}auth/local`, {
         method: "POST",
         headers: {

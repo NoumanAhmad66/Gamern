@@ -3,19 +3,14 @@ import { API } from "../Hooks/config";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
-    Name: "",
-    Email: "",
-    Message: "",
-    Timestamp: "",
+    name: "",
+    email: "",
+    message: "",
   });
 
   const [formStatus, setFormStatus] = useState(""); // For success/error messages
   
-     // Generate timestamp in the required format
-     const generateTimestamp = () => {
-      const now = new Date(); // Current date and time
-      return now.toISOString(); // Convert to ISO 8601 format
-    };
+    
   // Handle input change
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,24 +21,18 @@ const ContactForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
      
-     // Add the current timestamp before submitting the form
-     const dataWithTimestamp = {
-      ...formData,
-      Timestamp: generateTimestamp(),
-    };
-
     try {
-      const response = await fetch(`${API.GAMRNAPI}contact-submissions`, {
+      const response = await fetch(`${API.GAMRNAPI}contact.php`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ data: dataWithTimestamp }), // API expects data under the "data" key
+        body: JSON.stringify(), // API expects data under the "data" key
       });
-
+       console.log(response);
       if (response.ok) {
         setFormStatus("Your message has been sent successfully!");
-        setFormData({ Name: "", Email: "", Message: "", Timestamp: ""  }); // Reset form fields
+        setFormData({ name: "", email: "", message: "" }); // Reset form fields
       } else {
         setFormStatus("Failed to send your message. Please try again.");
       }
@@ -59,8 +48,8 @@ const ContactForm = () => {
         <div className="w-full">
           <input
             type="text"
-            name="Name"
-            value={formData.Name}
+            name="name"
+            value={formData.name}
             onChange={handleChange}
             className="w-full p-3 border border-gray-300 rounded-md focus:outline focus:outline-green-600 capitalize shadow-md"
             placeholder="Name*"
@@ -70,8 +59,8 @@ const ContactForm = () => {
         <div className="w-full">
           <input
             type="email"
-            name="Email"
-            value={formData.Email}
+            name="email"
+            value={formData.email}
             onChange={handleChange}
             className="w-full p-3 border border-gray-300 rounded-md focus:outline focus:outline-green-600 shadow-md"
             placeholder="Email*"
@@ -80,8 +69,8 @@ const ContactForm = () => {
         </div>
         <div className="w-full flex flex-col">
           <textarea
-            name="Message"
-            value={formData.Message}
+            name="message"
+            value={formData.message}
             onChange={handleChange}
             className="w-full h-28 p-3 border border-gray-300 rounded-md focus:outline focus:outline-green-600 shadow-md"
             id="exampleFormControlTextarea1"
