@@ -27,21 +27,18 @@ const ConfirmPasswordForm = () => {
     setError("");
   
     try {
-      // Debug log to verify values
-      console.log("Sending payload:", {
+      const formData = new FormData();
+      formData.append("token", token);
+      formData.append("newPassword", password);
+  
+      console.log("Sending FormData:", {
         token: token,
         newPassword: password,
       });
   
       const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: token,
-          newPassword: password,
-        }),
+        body: formData, // No need for headers
       });
   
       const resText = await response.text();
@@ -49,25 +46,24 @@ const ConfirmPasswordForm = () => {
   
       try {
         const data = JSON.parse(resText);
-  
-        if (response.ok) {
-          // Redirect after successful password reset
+        if (response.ok && !data.error) {
+          // Navigate or redirect to homepage or login
           window.location.href = "https://gamern.xyz";
         } else {
-          // Show backend error message
           setError(data.error || "Failed to reset password.");
         }
       } catch (err) {
-        console.error("Parse error:", resText);
         setError("Invalid response from server.");
+        console.error("JSON parse error:", resText);
       }
     } catch (err) {
-      console.error("Request error:", err);
       setError("An error occurred. Please try again.");
+      console.error("Fetch error:", err);
     } finally {
       setLoading(false);
     }
   };
+  
   
   
   
