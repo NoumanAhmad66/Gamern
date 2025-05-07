@@ -27,6 +27,12 @@ const ConfirmPasswordForm = () => {
     setError("");
   
     try {
+      // Debug log to verify values
+      console.log("Sending payload:", {
+        token: token,
+        newPassword: password,
+      });
+  
       const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
         headers: {
@@ -43,22 +49,26 @@ const ConfirmPasswordForm = () => {
   
       try {
         const data = JSON.parse(resText);
+  
         if (response.ok) {
+          // Redirect after successful password reset
           window.location.href = "https://gamern.xyz";
         } else {
+          // Show backend error message
           setError(data.error || "Failed to reset password.");
         }
       } catch (err) {
-        setError("Invalid response from server.");
         console.error("Parse error:", resText);
+        setError("Invalid response from server.");
       }
     } catch (err) {
-      setError("An error occurred. Please try again.");
       console.error("Request error:", err);
+      setError("An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+  
   
   
   
@@ -95,6 +105,7 @@ const ConfirmPasswordForm = () => {
           <input
             type="password"
             required
+            
             placeholder="Confirm Password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
