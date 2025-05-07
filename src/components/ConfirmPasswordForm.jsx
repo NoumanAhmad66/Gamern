@@ -17,6 +17,8 @@ const ConfirmPasswordForm = () => {
 
   const handleReset = async (e) => {
     e.preventDefault();
+    const formData = new FormData(e.target);
+    const obj = Object.fromEntries(formData.entries());
   
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
@@ -27,18 +29,12 @@ const ConfirmPasswordForm = () => {
     setError("");
   
     try {
-      const formData = new FormData();
-      formData.append("token", token);
-      formData.append("newPassword", password);
-  
-      console.log("Sending FormData:", {
-        token: token,
-        newPassword: password,
-      });
-  
       const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
-        body: formData, // No need for headers
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ password: obj.password, token }),
       });
   
       const resText = await response.text();
@@ -47,7 +43,6 @@ const ConfirmPasswordForm = () => {
       try {
         const data = JSON.parse(resText);
         if (response.ok && !data.error) {
-          // Navigate or redirect to homepage or login
           window.location.href = "https://gamern.xyz";
         } else {
           setError(data.error || "Failed to reset password.");
@@ -63,6 +58,7 @@ const ConfirmPasswordForm = () => {
       setLoading(false);
     }
   };
+  
   
   
   
@@ -91,6 +87,7 @@ const ConfirmPasswordForm = () => {
           <input
             type="password"
             required
+            name="password"
             placeholder="New Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -101,7 +98,7 @@ const ConfirmPasswordForm = () => {
           <input
             type="password"
             required
-            
+            name="confirmpassword"
             placeholder="Confirm Password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
