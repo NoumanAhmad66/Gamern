@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { API } from "../Hooks/config";
 
@@ -10,7 +10,10 @@ const ConfirmPasswordForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-
+  useEffect(() => {
+    console.log("Token from URL:", token);
+  }, [token]);
+  
   const handleReset = async (e) => {
     e.preventDefault();
   
@@ -20,25 +23,27 @@ const ConfirmPasswordForm = () => {
     }
   
     setLoading(true);
-    setError(""); // Clear previous errors
+    setError("");
   
     try {
+      const formData = new FormData();
+      formData.append("token", token);
+      formData.append("newPassword", password);
+  
       const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ token, newPassword: password }),
+        body: formData, // no need for headers for FormData
       });
   
       const resText = await response.text();
-      console.log("Response text:", resText); // Log the response text for debugging
+      console.log("Response text:", resText);
+  
       try {
         const data = JSON.parse(resText);
         if (response.ok) {
           navigate("/gamern.xyz");
         } else {
-          setError(data.message || "Failed to reset password.");
+          setError(data.error || "Failed to reset password.");
         }
       } catch (err) {
         setError("Invalid response from server.");
@@ -51,6 +56,7 @@ const ConfirmPasswordForm = () => {
       setLoading(false);
     }
   };
+  
   
 
   return (
