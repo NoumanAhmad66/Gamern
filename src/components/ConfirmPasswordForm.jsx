@@ -32,8 +32,15 @@ const ConfirmPasswordForm = () => {
   
       const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
-        body: formData, // no need for headers for FormData
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token: token,
+          newPassword: password,
+        }),
       });
+      
   
       const resText = await response.text();
       console.log("Response text:", resText);
