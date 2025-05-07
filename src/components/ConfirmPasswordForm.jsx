@@ -8,39 +8,50 @@ const ConfirmPasswordForm = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
 
   const handleReset = async (e) => {
     e.preventDefault();
+  
     if (password !== confirmPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
-
+  
     setLoading(true);
+    setError(""); // Clear previous errors
+  
     try {
-      const response = await fetch(`${API.GAMRNAPI}auth/reset-password`, {
+      const response = await fetch(`${API.GAMRNAPI}reset-password.php`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ token, newPassword: password }),
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert("Password successfully changed. Please log in.");
-        navigate("/login");
-      } else {
-        alert(data.message || "Failed to reset password.");
+  
+      const resText = await response.text();
+      console.log("Response text:", resText); // Log the response text for debugging
+      try {
+        const data = JSON.parse(resText);
+        if (response.ok) {
+          navigate("/gamern.xyz");
+        } else {
+          setError(data.message || "Failed to reset password.");
+        }
+      } catch (err) {
+        setError("Invalid response from server.");
+        console.error("Parse error:", resText);
       }
     } catch (err) {
-      console.error("Reset error:", err);
-      alert("An error occurred. Please try again.");
+      setError("An error occurred. Please try again.");
+      console.error("Request error:", err);
     } finally {
       setLoading(false);
     }
   };
+  
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -50,6 +61,10 @@ const ConfirmPasswordForm = () => {
         <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <h2 className="mt-5 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] to-[#0e23e3]">Reset Password</h2>
         </div>
+        {error && (
+  <p className="text-red-600 text-center mt-2">{error}</p>
+)}
+
       <form
         onSubmit={handleReset}
        className="space-y-6"
