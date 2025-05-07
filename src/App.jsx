@@ -24,6 +24,7 @@ import Dailybonus from "./pages/Home/Menu/Earn/Dailybonuspage/Dailybonus.jsx";
 import DailyBonusConfirmation from "./pages/Home/Menu/Earn/Dailybonuspage/DailyBonusConfirmation.jsx";
 import Tasks from "./pages/Home/Menu/Earn/Task/Tasks.jsx";
 import TaskDetail from "./pages/Home/Menu/Earn/Task/TaskDetail.jsx";
+import ConfirmPasswordForm from "./components/ConfirmPasswordForm.jsx";
 
 
 
@@ -63,6 +64,8 @@ if (isAuthenticated === null) {
         <Route path="article/:slug" element={<DefaultLayout><Detail/></DefaultLayout>} />
         <Route path="/contact" element={<DefaultLayout><Contact/></DefaultLayout>} />
         <Route path="/:page" element={<DefaultLayout><Baselayout/></DefaultLayout>} />
+        <Route path="/reset-password/:token" element={<ConfirmPasswordForm/>} />
+
         {/* if usesr login then route to this */}
 
         

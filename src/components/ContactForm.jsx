@@ -27,9 +27,9 @@ const ContactForm = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(), // API expects data under the "data" key
+        body: JSON.stringify(formData ), // API expects data under the "data" key
       });
-       console.log(response);
+       
       if (response.ok) {
         setFormStatus("Your message has been sent successfully!");
         setFormData({ name: "", email: "", message: "" }); // Reset form fields
@@ -37,7 +37,7 @@ const ContactForm = () => {
         setFormStatus("Failed to send your message. Please try again.");
       }
     } catch (error) {
-      console.error("Error submitting the form:", error);
+      
       setFormStatus("An error occurred. Please try again later.");
     }
   };

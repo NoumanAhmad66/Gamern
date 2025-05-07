@@ -9,6 +9,7 @@ import { AuthContext } from "./AuthContext";
 const Login = ({ showLogin, hideloginform, }) => {
   const [selectedRole, setSelectedRole] = useState(null);
   const [resetPassword, setResetPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -16,51 +17,43 @@ const Login = ({ showLogin, hideloginform, }) => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const obj = Object.fromEntries(formData.entries());
-
+  
     try {
-      // Step 1: Check if the email exists
-      const emailCheckResponse = await fetch(
-        `${API.GAMRNAPI}users?filters[email][$eq]=${obj.email}`,
-        {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-
-      const users = await emailCheckResponse.json();
-
-      if (!users || users.length === 0) {
-        alert("No account found with this email. Please create an account.");
-        return;
-      }
-     // Step 2: Email exists, now check password
-      const response = await fetch(`${API.GAMRNAPI}auth/local`, {
+      const response = await fetch(`${API.GAMRNAPI}login.php`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          identifier: obj.email,
+          email: obj.email,
           password: obj.password,
         }),
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert("Login successful!");
-        localStorage.setItem("token", data.jwt);
-        login(data.jwt); // Update AuthContext state
-        navigate("/user/dashboard");
-        hideloginform();
-      } else {
-        alert("Incorrect password. Please try again.");
+  
+      const responseText = await response.text(); // Get raw response body as text
+      try {
+        const data = JSON.parse(responseText);
+        
+        if (response.ok) {
+          setErrorMessage(""); // Clear any previous error
+          localStorage.setItem("token", data.jwt);
+          login(data.jwt); // Update AuthContext state
+          navigate("/user/dashboard");
+          hideloginform(); // Close the login form
+        } else {
+          const errorMessage = data.error || data.message || "Login failed.";
+          setErrorMessage(errorMessage);
+        }
+  
+      } catch (jsonError) {
+        setErrorMessage("Server response is not valid JSON.");
       }
     } catch (error) {
-      console.error("Error logging in:", error);
-      alert("An error occurred. Please try again.");
+      setErrorMessage("An error occurred. Please try again.");
     }
   };
+  
+  
 
   
   
@@ -68,83 +61,85 @@ const Login = ({ showLogin, hideloginform, }) => {
   
   const handleSignUp = async (e) => {
     e.preventDefault();
+  
     const formData = new FormData(e.target);
     const obj = Object.fromEntries(formData.entries());
-    const extractedUsername = obj.email.split("@")[0];
-
+  
     const requestBody = {
-      username: extractedUsername,
+      name: obj.username,
       email: obj.email,
       password: obj.password,
-     
     };
-
-    console.log("Signup Request Body:", JSON.stringify(requestBody)); // Check before sending
-
+  
     try {
-      const response = await fetch(`${API.GAMRNAPI}users/register`, {
+      const response = await fetch(`${API.GAMRNAPI}register.php`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(requestBody),
       });
-
-      const data = await response.json();
-     
-
-      if (response.ok) {
-        alert("Sign-up successful!");
-        // ... any other actions after successful signup
-      } else {
-        // Improved Error Handling (Crucial):
-        if (data.error) {
-          console.error("Strapi Error:", data.error); // Log the full error object
-          alert(data.error.message || "Sign-up failed.");
-        } else if (data.message) {  // Check for Strapi messages
-          console.error("Strapi Message:", data.message);
-          alert(data.message || "Sign-up failed.");
+  
+      const textResponse = await response.text();
+  
+      try {
+        const data = JSON.parse(textResponse);
+  
+        if (response.ok) {
+          setErrorMessage(""); // Clear any previous error
+          // Optionally redirect or clear form here
         } else {
-          console.error("Signup failed:", data); // Log the full response data
-          alert("Sign-up failed. Check console for details.");
+          const errorMessage = data.error || data.message || "Login failed.";
+          setErrorMessage(errorMessage);
         }
+  
+      } catch (jsonError) {
+        setErrorMessage("Server response is not valid JSON.");
       }
     } catch (error) {
-      console.error("Signup Error:", error);
-      alert("An error occurred. Please try again.");
+      setErrorMessage("An error occurred. Please try again.");
+    }
+  };
+
+  
+  
+  
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const obj = Object.fromEntries(formData.entries());
+  
+    try {
+      const response = await fetch(`${API.GAMRNAPI}request-pass-reset.php`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: obj.email }),
+      });
+  
+      const responseText = await response.text();
+      console.log(responseText); // Log the raw response for debugging
+  
+      try {
+        const data = JSON.parse(responseText);
+  
+        if (response.ok) {
+          setMessage("A password reset email has been sent to your email address.");
+          setResetPassword(false); // Close the reset password form
+        } else {
+          const errorMessage = data.message || data.error || "Failed to send password reset email.";
+          setErrorMessage(errorMessage);
+        }
+      } catch {
+        setErrorMessage("Invalid server response.");
+      }
+    } catch {
+      setErrorMessage("An error occurred. Please try again.");
     }
   };
   
-  
-  
-
-const handleResetPassword = async (e) => {
-  e.preventDefault();
-  const formData = new FormData(e.target);
-  const obj = Object.fromEntries(formData.entries());
-
-  try {
-    const response = await fetch(`${API.GAMRNAPI}auth/forgot-password`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email: obj.email }),
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      alert("A password reset email has been sent to your email address.");
-      setResetPassword(false); // Close the reset password form
-    } else {
-      alert(data.message || "Failed to send password reset email.");
-    }
-  } catch (error) {
-    console.error("Error resetting password:", error);
-    alert("An error occurred. Please try again.");
-  }
-};
 
 
   return (
@@ -284,6 +279,13 @@ const handleResetPassword = async (e) => {
         </span>
       </div>
         )}
+     
+     {errorMessage && (
+  <p className="text-red-500 text-sm text-center mt-2">
+    {errorMessage}
+  </p>
+)}
+
     </div>
      
     </div>

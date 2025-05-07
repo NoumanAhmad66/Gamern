@@ -14,7 +14,7 @@ const Profile = () => {
       if (!token) return;
 
       try {
-        const response = await fetch(`${API.GAMRNAPI}users/me`, {
+        const response = await fetch(`${API.GAMRNAPI}/me`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,

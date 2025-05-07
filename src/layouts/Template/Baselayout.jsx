@@ -17,14 +17,15 @@ const BaseLayout = () => {
         setError(null);
 
         // Fetch data from the API using the slug
-        const response = await fetch(`${API.GAMRNAPI}pages?slug=${page}`);
-
+        const response = await fetch(`${API.GAMRNAPI}page.php?slug=${page}`);
+         console.log(response)
         if (!response.ok) {
           throw new Error("Failed to fetch data from the API");
         }
 
         const result = await response.json();
         setFilteredData(result);
+        console.log(result)
       } catch (err) {
         setError(err.message);
       } finally {
@@ -50,19 +51,19 @@ const BaseLayout = () => {
   }
 
   return (
-    <section className="back-img">
+    <section className="back-img h-screen">
       <div className="flex w-full">
       <div className="container mx-auto px-4 py-8">
-        {filteredData.map((item) => (
-          <div key={item.id} className="py-4">
+      
+          <div className="py-4">
             <h1 className="bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-5xl">
-              {item.title.rendered}
+            {filteredData.page.title}
             </h1>
             <div className="mt-2 text-[#adadad] text-start content-container"
-            dangerouslySetInnerHTML={{ __html: item.content.rendered }}
+            dangerouslySetInnerHTML={{ __html: filteredData.page.content }} // Render HTML content safely
             ></div>
           </div>
-        ))}
+       
       </div>
       </div>
       
