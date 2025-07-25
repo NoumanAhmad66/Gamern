@@ -1,30 +1,40 @@
 
 
 import { BrowserRouter as Router, Routes, Route,Navigate} from "react-router-dom";
-import LandingPage from "./pages/Landing/Landingpage";
-import Header from "./layouts/Header";
-import Home from "./pages/Home/Home.jsx";
-import Detail from "./pages/Blogs/blogsArchive/Detail.jsx";
-import Blog from "./pages/Blogs/Blog.jsx";
-import Contact from "./pages/Contact/Contact.jsx";
-import Footer from "./layouts/Footer.jsx";
-import Baselayout from "./layouts/Template/Baselayout.jsx";
-import ScrollTop from "./components/ScrollTop.jsx";
-import Deposite from "./pages/Home/Menu/Advertise/Deposite.jsx";
-import Dashboardheader from "./layouts/Dahboardheader.jsx";
-import PTC from "./pages/Home/Menu/Advertise/PTC.jsx";
-import CreateTask from "./pages/Home/Menu/Advertise/CreateTask.jsx";
-import Referral from "./pages/Home/Menu/Earn/Referral";
-import PTCADS from "./pages/Home/Menu/Earn/PTCADS";
-import { useContext } from "react";
+import { useContext,lazy,Suspense } from "react";
 import {AuthContext} from "./components/AuthContext.jsx"
-import Faucet from "./pages/Home/Menu/Earn/Faucetpages/Faucet.jsx";
-import FaucetConfirmation from "./pages/Home/Menu/Earn/Faucetpages/FaucetConfirmation.jsx";
-import Dailybonus from "./pages/Home/Menu/Earn/Dailybonuspage/Dailybonus.jsx";
-import DailyBonusConfirmation from "./pages/Home/Menu/Earn/Dailybonuspage/DailyBonusConfirmation.jsx";
-import Tasks from "./pages/Home/Menu/Earn/Task/Tasks.jsx";
-import TaskDetail from "./pages/Home/Menu/Earn/Task/TaskDetail.jsx";
-import ConfirmPasswordForm from "./components/ConfirmPasswordForm.jsx";
+import ScrollTop from "./components/ScrollTop.jsx";
+
+// Layouts
+import Header from "./layouts/Header";
+import Footer from "./layouts/Footer.jsx";
+import Dashboardheader from "./layouts/Dahboardheader.jsx";
+import InitialLoader from "./components/initialLoader/InitialLoader.jsx";
+
+
+
+// Lazy Loaded landing Pages
+const LandingPage = lazy(() => import("./pages/Landing/Landingpage.jsx"));
+const Blog = lazy(() => import("./pages/Blogs/Blog.jsx"));
+const Detail = lazy(() => import("./pages/Blogs/blogsArchive/Detail.jsx"));
+const Contact = lazy(() => import("./pages/Contact/Contact.jsx"));
+const Baselayout = lazy(() => import("./layouts/Template/Baselayout.jsx"));
+
+// Lazy Loaded Dashboard Pages
+const Home = lazy(() => import("./pages/Home/Home.jsx"));
+const Deposite = lazy(() => import("./pages/Home/Menu/Advertise/Deposite.jsx"));
+const PTC = lazy(() => import("./pages/Home/Menu/Advertise/PTC.jsx"));
+const PTCADS = lazy(() => import("./pages/Home/Menu/Earn/PTCADS.jsx"));
+const CreateTask = lazy(() => import("./pages/Home/Menu/Advertise/CreateTask.jsx"));
+const Referral = lazy(() => import("./pages/Home/Menu/Earn/Referral"));
+const Faucet = lazy(() => import("./pages/Home/Menu/Earn/Faucetpages/Faucet.jsx"));
+const FaucetConfirmation = lazy(() => import("./pages/Home/Menu/Earn/Faucetpages/FaucetConfirmation.jsx"));
+const Dailybonus = lazy(() => import("./pages/Home/Menu/Earn/Dailybonuspage/Dailybonus.jsx"));
+const DailyBonusConfirmation = lazy(() => import("./pages/Home/Menu/Earn/Dailybonuspage/DailyBonusConfirmation.jsx"));
+const Tasks = lazy(() => import("./pages/Home/Menu/Earn/Task/Tasks.jsx"));
+const TaskDetail = lazy(() => import("./pages/Home/Menu/Earn/Task/TaskDetail.jsx"));
+const ConfirmPasswordForm = lazy(() => import("./components/ConfirmPasswordForm.jsx"));
+
 
 
 
@@ -32,6 +42,7 @@ import ConfirmPasswordForm from "./components/ConfirmPasswordForm.jsx";
 
 const App = () => {
   const { isAuthenticated } = useContext(AuthContext);
+  
 
 if (isAuthenticated === null) {
   return null; // Prevent rendering until auth state is determined
@@ -56,7 +67,7 @@ if (isAuthenticated === null) {
   return (
     <Router>
        <ScrollTop/>
-       
+       <Suspense fallback={<InitialLoader/>}>
       <Routes>
         
         <Route path="/" element={<DefaultLayout><LandingPage /></DefaultLayout>} />
@@ -93,6 +104,7 @@ if (isAuthenticated === null) {
         )}
 
       </Routes>
+      </Suspense>
     </Router>
   );
 };

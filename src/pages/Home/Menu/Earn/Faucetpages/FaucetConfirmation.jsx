@@ -1,23 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { API } from "../../../../../Hooks/config";
 
 const FaucetConfirmation = () => {
   const navigate = useNavigate();
-  const [timer, setTimer] = useState(30); // 30-second timer
-  const [showClaimButton, setShowClaimButton] = useState(false);
+  const location = useLocation();
+  const faucetToken = location?.state?.token;
+
+  const [timer, setTimer] = useState(3);
   const [verificationStarted, setVerificationStarted] = useState(false);
+  const [showClaimButton, setShowClaimButton] = useState(false);
+  const [popupMessage, setPopupMessage] = useState(null);
+  const [popupType, setPopupType] = useState(""); // "success" or "error"
+  const [isClaiming, setIsClaiming] = useState(false);
 
-  // Check if the faucet token exists; if not, redirect back to the Faucet page.
+  // Redirect if no token
   useEffect(() => {
-    const token = localStorage.getItem('faucetToken');
-    if (!token) {
-    navigate('/user/dashboard');
+    if (!faucetToken) {
+      navigate("/user/faucet");
     }
-  }, [navigate]);
+  }, [faucetToken, navigate]);
 
-  // When the user clicks "Verify", start a 30-second countdown.
-  const handleVerify = () => {
-    setVerificationStarted(true);
+  // Start countdown
+  useEffect(() => {
+    if (!verificationStarted) return;
+
     const intervalId = setInterval(() => {
       setTimer((prev) => {
         if (prev <= 1) {
@@ -28,34 +35,61 @@ const FaucetConfirmation = () => {
         return prev - 1;
       });
     }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [verificationStarted]);
+
+  const handleVerify = () => {
+    if (!verificationStarted) {
+      setVerificationStarted(true);
+    }
   };
 
-  // When the final claim button is clicked:
-  // 1. Update the balance and claims remaining.
-  // 2. Clear the faucet token.
-  // 3. Show a success alert.
-  // 4. Redirect back to the Faucet page.
-  const handleClaim = () => {
-    
-    let balance = parseInt(localStorage.getItem('userBalance') || '0', 10);
+  const handleClaim = async () => {
+     const token = localStorage.getItem("token");
+    if (!faucetToken || isClaiming) return;
 
-    // Add reward tokens (e.g., 50 tokens)
-    balance += 50;
+    setIsClaiming(true);
+    try {
+      const response = await fetch(`${API.GAMRNAPI}faucet.php`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+          
+        },
+        body: JSON.stringify({ token: faucetToken }),
+      });
 
-    localStorage.setItem('userBalance', balance);
-    localStorage.removeItem('faucetToken');
+      const data = await response.json();
 
-    alert('Reward claimed successfully! 50 tokens added.');
-    navigate('/user/faucet');
+      if (response.ok && data.success) {
+        setPopupMessage(data.success);
+        setPopupType("success");
+      } else {
+        setPopupMessage(data.error || "Something went wrong.");
+        setPopupType("error");
+      }
+    } catch (err) {
+      console.error("Claim Error:", err);
+      setPopupMessage("Unable to connect to the server.");
+      setPopupType("error");
+    } finally {
+      setIsClaiming(false);
+    }
+  };
+
+  const handleClosePopup = () => {
+    navigate("/user/faucet");
   };
 
   return (
     <div className="min-h-screen bg-[#222629] text-white flex flex-col items-center justify-center">
+      <h1 className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] via-green-500 to-[#0e23e3] text-3xl">
+        Faucet Confirmation
+      </h1>
 
-
-      <h1 className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-3xl">Faucet Confirmation</h1>
       <div className="w-1/3 text-center mb-5">
-        {/* Show Verify button if verification hasn't started */}
         {!verificationStarted && (
           <button
             onClick={handleVerify}
@@ -65,22 +99,42 @@ const FaucetConfirmation = () => {
           </button>
         )}
 
-        {/* If verification started but timer is running, show countdown */}
         {verificationStarted && !showClaimButton && (
           <p>Verifying... Please wait {timer} seconds</p>
         )}
 
-        {/* When timer ends, show the Final Claim button */}
         {showClaimButton && (
           <button
             onClick={handleClaim}
+            disabled={isClaiming}
             className="main-btn rounded-md w-3/5"
           >
-            Claim Reward
+            {isClaiming ? "Claiming..." : "Claim Reward"}
           </button>
         )}
       </div>
 
+      {/* Popup */}
+      {popupMessage && (
+        <>
+          <div className="fixed inset-0 bg-black bg-opacity-70 z-40"></div>
+          <div className="fixed z-50 bg-white text-black px-6 py-4 rounded-xl shadow-lg w-11/12 max-w-md text-center">
+            <p
+              className={`mb-4 font-semibold ${
+                popupType === "success" ? "text-green-600" : "text-red-600"
+              }`}
+            >
+              {popupMessage}
+            </p>
+            <button
+              onClick={handleClosePopup}
+              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            >
+              Close
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 };

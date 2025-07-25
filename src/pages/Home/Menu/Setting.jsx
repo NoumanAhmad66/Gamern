@@ -8,17 +8,19 @@ import Loader from "../../../components/Loadercontent";
 
 const Setting = () => {
   const navigate = useNavigate();
-  const [userData, setUserData] = useState({
-    username: "",
-    email: "",
-    password: "",
-  });
+
   const [editField, setEditField] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState(""); // ✅ New state for success message
+  const [userData, setUserData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
-  // Fetch user data from the API
+  // Fetch user data on mount
   useEffect(() => {
     const fetchUserData = async () => {
       const token = localStorage.getItem("token");
@@ -29,8 +31,7 @@ const Setting = () => {
       }
 
       try {
-        const response = await fetch(`${API.GAMRNAPI}users/me`, {
-          method: "GET",
+        const response = await fetch(`${API.GAMRNAPI}me.php`, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
@@ -40,16 +41,16 @@ const Setting = () => {
         if (response.ok) {
           const data = await response.json();
           setUserData({
-            username: data.username,
+            name: data.user_name,
             email: data.email,
-            password: "********", // Placeholder for password
+            password: "New Password",
           });
         } else {
-          setError("Failed to fetch user data");
+          const err = await response.json();
+          setError(err.error || "Failed to fetch user data.");
         }
       } catch (err) {
-        setError("An error occurred while fetching user data");
-        console.error(err);
+        setError("An error occurred while fetching user data.");
       } finally {
         setLoading(false);
       }
@@ -58,72 +59,80 @@ const Setting = () => {
     fetchUserData();
   }, []);
 
-  // Handle editing a field
   const handleEdit = (field) => {
     setEditField(field);
     if (field === "password") {
-      setUserData((prev) => ({ ...prev, password: "" })); // Clear placeholder when editing password
+      setUserData((prev) => ({ ...prev, password: "" }));
     }
   };
 
-  // Handle input changes
   const handleChange = (e) => {
-    setUserData({ ...userData, [editField]: e.target.value });
+    const { name, value } = e.target;
+    setUserData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  // Save updated data to the API
   const handleSave = async () => {
     const token = localStorage.getItem("token");
+
     if (!token) {
       setError("User not authenticated");
       return;
     }
 
-    try {
-      const payload = {};
-      if (editField === "username") {
-        payload.username = userData.username;
-      } else if (editField === "password") {
-        payload.password = userData.password;
-      }
+    const payload = {
+      name: userData.name,
+      email: userData.email,
+    };
 
-      const response = await fetch(`${API.GAMRNAPI}users/me`, {
-        method: "PUT",
+    if (userData.password && userData.password.trim() !== "") {
+      payload.password = userData.password;
+    }
+
+    try {
+      const response = await fetch(`${API.GAMRNAPI}me.php`, {
+        method: "POST",
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(payload), // ✅ Fix: properly send JSON body
       });
 
-      if (response.ok) {
-        alert("Settings updated successfully!");
+      const resText = await response.text();
+      const data = JSON.parse(resText);
+
+      if (response.ok && data.success) {
+        setMessage("User settings updated successfully."); // ✅ show success message
+        setError("");
         setEditField(null);
-        if (editField === "password") {
-          setUserData((prev) => ({ ...prev, password: "********" })); // Reset password placeholder
-        }
+        setUserData((prev) => ({
+          ...prev,
+          password: "", // Clear password after save
+        }));
       } else {
-        const errorData = await response.json();
-        setError(errorData.message || "Failed to update settings");
+        setError(data.error || "Failed to update settings.");
+        setMessage("");
       }
     } catch (err) {
-      setError("An error occurred while updating settings");
+      setError("An error occurred while updating settings.");
+      setMessage("");
       console.error(err);
     }
   };
 
   if (loading) {
-    return <div className="justify-center items-center flex h-screen">
-    <Loader/>
-   </div>;;
-  }
-
-  if (error) {
-    return <div className="text-center py-5 text-red-500">{error}</div>;
+    return (
+      <div className="justify-center items-center flex h-screen">
+        <Loader />
+      </div>
+    );
   }
 
   return (
-    <div className="bg-[#F5F7FB] py-5  md:px-2">
+    <div className="bg-[#F5F7FB] py-5 md:px-2">
       <section className="md:mx-2">
         <div className="container mx-auto md:px-3 px-4 text-center">
           <div className="bg-[#222629] py-5 px-3 rounded-md shadow-[#0e23e36c] shadow-md hover:-translate-y-3 transition duration-700 ease-in-out cursor-pointer border-b-4 border-[#2f8f02] mt-5 lg:mt-0">
@@ -134,17 +143,17 @@ const Setting = () => {
                 <FaUser className="text-gray-500" />
                 <input
                   type="text"
-                  name="username"
-                  value={userData.username}
+                  name="name"
+                  value={userData.name}
                   onChange={handleChange}
-                  disabled={editField !== "username"}
+                  disabled={editField !== "name"}
                   className="w-full bg-transparent p-2 outline-none"
                 />
                 <FaUserEdit
                   className={`absolute right-2 cursor-pointer ${
-                    editField === "username" ? "text-green-500" : "text-gray-500"
+                    editField === "name" ? "text-green-500" : "text-gray-500"
                   } hover:text-green-500`}
-                  onClick={() => handleEdit("username")}
+                  onClick={() => handleEdit("name")}
                 />
               </div>
 
@@ -184,7 +193,9 @@ const Setting = () => {
                 )}
                 <FaUserEdit
                   className={`absolute right-2 cursor-pointer ${
-                    editField === "password" ? "text-green-500" : "text-gray-500"
+                    editField === "password"
+                      ? "text-green-500"
+                      : "text-gray-500"
                   } hover:text-green-500`}
                   onClick={() => handleEdit("password")}
                 />
@@ -199,8 +210,10 @@ const Setting = () => {
                       setEditField(null);
                       setUserData((prev) => ({
                         ...prev,
-                        password: "********", // Reset password placeholder
+                        password: "New Password",
                       }));
+                      setMessage("");
+                      setError("");
                     }}
                   >
                     Cancel
@@ -213,6 +226,10 @@ const Setting = () => {
                   </button>
                 </div>
               )}
+
+              {/* ✅ Feedback messages */}
+              {message && <p className="text-green-500 mt-3">{message}</p>}
+              {error && <p className="text-red-500 mt-3">{error}</p>}
             </div>
           </div>
         </div>

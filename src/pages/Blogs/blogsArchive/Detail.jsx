@@ -11,7 +11,7 @@ import Loader from "../../../components/Loadercontent.jsx";
 const Detail = () => {
   const { slug } = useParams(); // Get the blog ID from the route
 
-  const { blogs, loading } = useFetchBlogs(`${API.GAMRNAPI}posts`);
+  const { blogs, loading } = useFetchBlogs(`${API.GAMRNAPI}post.php`);
 
   // Wait until blogs are loaded
   if (loading) {

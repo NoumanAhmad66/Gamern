@@ -1,21 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { API } from "../../../../../Hooks/config";
 
 const DailyBonusConfirmation = () => {
   const navigate = useNavigate();
-  const [timer, setTimer] = useState(30); // 30-second timer for verification
+  const [timer, setTimer] = useState(30);
   const [showClaimButton, setShowClaimButton] = useState(false);
   const [verificationStarted, setVerificationStarted] = useState(false);
+  const [popupMessage, setPopupMessage] = useState(null);
+  const [popupType, setPopupType] = useState(""); // "success" or "error"
 
-  // Check if daily bonus token exists; if not, redirect back to Daily Bonus page.
   useEffect(() => {
-    const token = localStorage.getItem("dailyBonusToken");
+    const token = localStorage.getItem("token");
     if (!token) {
       navigate("/user/daily-bonus");
     }
   }, [navigate]);
 
-  // When "Verify" is clicked, start the 30-sec timer.
   const handleVerify = () => {
     setVerificationStarted(true);
     const intervalId = setInterval(() => {
@@ -30,64 +31,60 @@ const DailyBonusConfirmation = () => {
     }, 1000);
   };
 
-  // When final claim is clicked:
-  // 1. Update the user's balance.
-  // 2. Update the daily bonus data.
-  // 3. Clear the daily bonus token.
-  // 4. Show a success alert and redirect back to Daily Bonus page.
-  const handleFinalClaim = () => {
-    // Get bonus data from localStorage
-    const storedData = localStorage.getItem("dailyBonusData");
-    let bonusData = storedData ? JSON.parse(storedData) : { currentDay: 1, lastClaimTimestamp: 0 };
+  const handleFinalClaim = async () => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
 
-    // Determine reward for the current day (from our dailyRewards array)
-    const dailyRewards = [10, 20, 30, 40, 50, 60, 70];
-    const currentDay = bonusData.currentDay;
-    const reward = dailyRewards[currentDay - 1];
+    try {
+      const response = await fetch(`${API.GAMRNAPI}daily-bonus.php`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    // Update user balance (stored in localStorage for this demo)
-    let userBalance = parseInt(localStorage.getItem("userBalance") || "0", 10);
-    userBalance += reward;
-    localStorage.setItem("userBalance", userBalance);
-
-    // Update bonusData: If current day is less than 7, increment it; otherwise, reset to 1.
-    if (currentDay < 7) {
-      bonusData.currentDay = currentDay + 1;
-    } else {
-      bonusData.currentDay = 1;
+      const data = await response.json();
+     console.log(data);
+      if (data.success) {
+        setPopupMessage(data.success);
+        setPopupType("success");
+      } else if (data.error) {
+        setPopupMessage(data.error);
+        setPopupType("error");
+      } else {
+        setPopupMessage("Unexpected response.");
+        setPopupType("error");
+      }
+    } catch (err) {
+      console.error(err);
+      setPopupMessage("Failed to connect to server.");
+      setPopupType("error");
     }
-    // Set lastClaimTimestamp to now
-    bonusData.lastClaimTimestamp = Math.floor(Date.now() / 1000);
-    localStorage.setItem("dailyBonusData", JSON.stringify(bonusData));
+  };
 
-    // Clear the bonus token
-    localStorage.removeItem("dailyBonusToken");
-
-    alert(`Success! You have received ${reward} tokens.`);
+  const handleClosePopup = () => {
     navigate("/user/daily-bonus");
   };
 
   return (
-    <div className="min-h-screen bg-[#222629] text-white flex flex-col items-center justify-center">
+    <div className="relative min-h-screen bg-[#222629] text-white flex flex-col items-center justify-center">
+      {/* Main content */}
+      <h1 className="font-bold text-center  bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] via-green-500 to-[#0e23e3] md:text-3xl text-xl">
+        Daily Bonus Confirmation
+      </h1>
 
-      <h1 className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#2f8f02] from-10% via-green-500 via-30% to-[#0e23e3] to-90% text-3xl">Daily Bonus Confirmation</h1>
-      <div className="p-4 rounded mb-4 w-1/3 text-center">
-        {/* Show Verify button if verification hasn't started */}
+      <div className="md:p-4 rounded mb-4 md:w-1/3 text-center z-10 md:mt-0 mt-4 w-10/12">
         {!verificationStarted && (
-          <button
-            onClick={handleVerify}
-            className="main-btn rounded-md w-3/5"
-          >
+          <button onClick={handleVerify} className="main-btn rounded-md md:w-3/5 w-2/4 ">
             Verify
           </button>
         )}
 
-        {/* If verification started but timer is running, show countdown */}
         {verificationStarted && !showClaimButton && (
           <p>Verifying... Please wait {timer} seconds</p>
         )}
 
-        {/* When timer ends, show the Final Claim button */}
         {showClaimButton && (
           <button
             onClick={handleFinalClaim}
@@ -97,6 +94,31 @@ const DailyBonusConfirmation = () => {
           </button>
         )}
       </div>
+
+      {/* Modal Popup */}
+      {popupMessage && (
+        <>
+          {/* Overlay */}
+          <div className="fixed inset-0 bg-black bg-opacity-70 z-40"></div>
+
+          {/* Modal */}
+          <div className="fixed z-50 bg-white text-black px-6 py-4 rounded-xl shadow-lg w-11/12 max-w-md text-center">
+            <p
+              className={`mb-4 font-semibold ${
+                popupType === "success" ? "text-green-600" : "text-red-600"
+              }`}
+            >
+              {popupMessage}
+            </p>
+            <button
+              onClick={handleClosePopup}
+              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            >
+              Close
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 };

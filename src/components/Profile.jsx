@@ -14,7 +14,7 @@ const Profile = () => {
       if (!token) return;
 
       try {
-        const response = await fetch(`${API.GAMRNAPI}/me`, {
+        const response = await fetch(`${API.GAMRNAPI}me.php`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -24,7 +24,7 @@ const Profile = () => {
 
         if (response.ok) {
           const userData = await response.json();
-          setUsername(userData.username);
+          setUsername(userData.user_name);
         } else {
           // show nothing icon
           setUsername();

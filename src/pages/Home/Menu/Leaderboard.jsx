@@ -15,7 +15,7 @@ const Leaderboard = () => {
         const token = localStorage.getItem("token");
         
         // Fetch current user data
-        const userResponse = await fetch(`${API.GAMRNAPI}users/me`, {
+        const userResponse = await fetch(`${API.GAMRNAPI}me.php`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -23,7 +23,7 @@ const Leaderboard = () => {
         
         // Fetch top users
         const leaderboardResponse = await fetch(
-          `${API.GAMRNAPI}users?_sort=Earned:desc&_limit=10`,
+          `${API.GAMRNAPI}leaderboard.php?_sort=balance:desc&_limit=10`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -37,9 +37,10 @@ const Leaderboard = () => {
 
         const userData = await userResponse.json();
         const leaderboardData = await leaderboardResponse.json();
-
+        
         setCurrentUser(userData);
         setTopUsers(leaderboardData);
+        console.log(userData);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -52,16 +53,16 @@ const Leaderboard = () => {
 
 
 
-  const formatCoins = (Earned) => {
-    if (!Earned) return '0';
+  const formatCoins = (balance) => {
+    if (!balance) return '0';
     
-    if (Earned >= 1000000) {
-      return `${(Earned / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+    if (balance >= 1000000) {
+      return `${(balance / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
     }
-    if (Earned >= 1000) {
-      return `${(Earned / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+    if (balance >= 1000) {
+      return `${(balance / 1000).toFixed(1).replace(/\.0$/, '')}k`;
     }
-    return Earned.toString();
+    return balance.toString();
   };
   return (
     <div className="bg-[#F5F7FB] py-4 px-2 h-full">
@@ -95,8 +96,8 @@ const Leaderboard = () => {
           <div className="flex items-center">
           <FaUserTie className="w-7 h-7 rounded-full mr-2" />
             <div>
-              <h3 className="font-bold text-white mb-0">{currentUser.username}</h3>
-              <p className="text-gray-400 text-sm mb-0">{formatCoins(currentUser.Earned)} Coins</p>
+              <h3 className="font-bold text-white mb-0">{currentUser.user_name}</h3>
+              <p className="text-gray-400 text-sm mb-0">{formatCoins(currentUser.balance)} Coins</p>
             </div>
           </div>
           <p className="bg-[#32e30e] px-3 py-1 rounded-full text-sm">
@@ -109,7 +110,7 @@ const Leaderboard = () => {
       {!loading && !error && (
       <div className="mt-5 bg-[#222629] px-3 py-5 rounded-lg"> 
       {topUsers.map((user, index) => (
-    <div className="relative p-1 mt-5 rounded-2xl overflow-hidden mb-2" key={user.id}>
+    <div className="relative p-1 mt-5 rounded-2xl overflow-hidden mb-2" key={user}>
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#2f8f02] via-lime-700 to-[#0e23e3] animate-spin-slow blur-xl opacity-100"></div>
       <div className="relative flex items-center justify-between bg-[#F5F7FB] p-3 rounded-lg">
         <div className="flex items-center w-full">
@@ -117,9 +118,9 @@ const Leaderboard = () => {
           <FaUserTie className="w-7 h-7 rounded-full mr-2" />
           
           <div className="flex justify-between items-center w-full ml-3 ">
-            <h3 className="font-bold text-black mb-0">{user.username}</h3>
+            <h3 className="font-bold text-black mb-0">{user.user_name}</h3>
             <p className="text-black text-sm mb-0 flex items-center">
-            {formatCoins(user.Earned)}
+            {formatCoins(user.balance)}
               <FaCircleDollarToSlot className="text-yellow-500 ml-2 text-xl" />
             </p>
           </div>

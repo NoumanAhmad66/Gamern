@@ -1,36 +1,43 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect, useMemo } from "react";
 
 // Create Auth Context
 export const AuthContext = createContext(null);
 
 const AuthProvider = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(null); // Start with `null` to prevent immediate false redirect
-  const [loading, setLoading] = useState(true); // Add loading state
+  const [isAuthenticated, setIsAuthenticated] = useState(null); // null = unknown
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check local storage for a token
-    const token = localStorage.getItem("token");
-    setIsAuthenticated(!!token); // Convert token existence to boolean
-    setLoading(false); // Set loading to false once we determine authentication status
+    // Small debounce for smoother experience on fast-loading apps
+    const timeout = setTimeout(() => {
+      const token = localStorage.getItem("token");
+      setIsAuthenticated(!!token); // Boolean cast
+      setLoading(false);
+    }, 100); // Optional: delay mount check
+
+    return () => clearTimeout(timeout);
   }, []);
 
-  // Function to handle login
   const login = (token) => {
     localStorage.setItem("token", token);
     setIsAuthenticated(true);
   };
 
-  // Function to handle logout
   const logout = () => {
     localStorage.removeItem("token");
     setIsAuthenticated(false);
   };
 
-  // Ensure the app does not render until authentication status is determined
+  // Memoize context value to avoid re-renders on sibling components
+  const contextValue = useMemo(
+    () => ({ isAuthenticated, login, logout }),
+    [isAuthenticated]
+  );
+
   if (loading) return null;
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );

@@ -4,7 +4,7 @@ import Loader from "./Loadercontent";
 import { API } from "../Hooks/config";
 
 const BlogCard = ({ showAll, relatedBlogs, showRelated, searchQuery = "" }) => {
-  const { blogs, loading, error } = useFetchBlogs(`${API.GAMRNAPI}posts`);
+  const { blogs, loading, error } = useFetchBlogs(`${API.GAMRNAPI}post.php`);
 
   const filterBlogs = (blogs) => {
     const normalize = (str) =>

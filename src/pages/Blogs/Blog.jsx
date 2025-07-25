@@ -8,7 +8,7 @@ import { API } from "../../Hooks/config.js";
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const { blogs, loading, error } = useFetchBlogs(`${API.GAMRNAPI}posts`);
+  const { blogs, loading, error } = useFetchBlogs(`${API.GAMRNAPI}post.php`);
   const recentArticles = blogs?.length ? getRecentArticles(blogs) : [];
   if (loading) {
     return (
