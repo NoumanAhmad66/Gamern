@@ -93,18 +93,18 @@ const Blog = () => {
 
                         <div className="mb-1 text-start pt-2">
                           <h1 className="text-lg font-bold mb-2 text-black">
-                            {item.title.rendered}
+                            {item.title}
                           </h1>
                           <p className="text-sm text-gray-600 mt-2 text-start">
-                            {item.content.rendered?.length > 130 ? (
+                            {item.content?.length > 130 ? (
                               <>
-                                {item.content.rendered.slice(0, 130)}
+                                {item.content.slice(0, 130)}
                                 <span className="text-blue-500 font-black ml-1">
                                   .....
                                 </span>
                               </>
                             ) : (
-                              item.content.rendered
+                              item.content
                             )}
                           </p>
                         </div>
@@ -127,18 +127,18 @@ const Blog = () => {
                           />
 
                           <h1 className="text-sm md:text-base font-bold lg:mb-2 mb-0 text-black ">
-                            {item.title.rendered}
+                            {item.title}
                           </h1>
                           <p className="text-sm text-gray-600 mt-2 text-start">
-                            {item.content.rendered?.length > 130 ? (
+                            {item.content?.length > 130 ? (
                               <>
-                                {item.content.rendered.slice(0, 130)}
+                                {item.content.slice(0, 130)}
                                 <span className="text-blue-500 font-black ml-1">
                                   .....
                                 </span>
                               </>
                             ) : (
-                              item.content.rendered
+                              item.content
                             )}
                           </p>
                         </div>

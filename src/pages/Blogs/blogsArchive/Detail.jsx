@@ -34,11 +34,11 @@ const Detail = () => {
     (b) =>
       b.slug !== blog.slug &&
       b.class_list
-        .find((cls) => cls.startsWith("category-"))
-        .replace("category-", "") ===
+        .find((cls) => cls.startsWith("category"))
+        .replace("category", "") ===
         blog.class_list
-          .find((cls) => cls.startsWith("category-"))
-          .replace("category-", "")
+          .find((cls) => cls.startsWith("category"))
+          .replace("category", "")
   );
   const recentArticles =
     blogs && blogs.length > 0 ? getRecentArticles(blogs) : [];
@@ -50,7 +50,7 @@ const Detail = () => {
         <div className="container mx-auto p-4">
           {/* Blog Title, Author, Category, and Date */}
           <div className="mb-6 w-full bg-[#222629] py-11 px-4 rounded-md shadow-[#0e23e36c] shadow-md cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
-            <h1 className="md:text-3xl text-xl">{blog.title.rendered}</h1>
+            <h1 className="md:text-3xl text-xl">{blog.title}</h1>
             <dl className="py-2 flex flex-wrap md:w-2/5 md:gap-2 mt-4 md:mt-2 gap-x-4 gap-y-2">
               <div className="flex items-center gap-2">
                 <FaUserEdit className="icon-2 text-[#2f8f02]" />
@@ -61,8 +61,8 @@ const Detail = () => {
                 <h6>
                 {
       blog.class_list
-        .find((cls) => cls.startsWith("category-"))
-        .replace("category-", "")
+        .find((cls) => cls.startsWith("category"))
+        .replace("category", "")
     }
                 </h6>
               </div>
@@ -87,7 +87,7 @@ const Detail = () => {
 
               {/* Blog Description */}
               <p className="text-gray-700 leading-7 text-start">
-                {blog.content.rendered}
+                {blog.content}
               </p>
             </div>
 
@@ -104,7 +104,7 @@ const Detail = () => {
                       to={`/article/${item.slug}`}
                       className="text-white hover:text-blue-500"
                     >
-                      {item.title.rendered}
+                      {item.title}
                     </Link>
                   </li>
                 ))}

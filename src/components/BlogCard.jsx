@@ -15,8 +15,8 @@ const BlogCard = ({ showAll, relatedBlogs, showRelated, searchQuery = "" }) => {
     if (!trimmedQuery) return blogs; // If the trimmed query is empty, return all blogs
 
     return blogs.filter((blog) => {
-      const titleMatch = normalize(blog.title.rendered).includes(trimmedQuery); // Normalize title and check
-      const contentMatch = normalize(blog.content.rendered).includes(
+      const titleMatch = normalize(blog.title).includes(trimmedQuery); // Normalize title and check
+      const contentMatch = normalize(blog.content).includes(
         trimmedQuery
       ); // Normalize content and check
       return titleMatch || contentMatch; // Match if either title or content contains the query
@@ -70,25 +70,25 @@ const BlogCard = ({ showAll, relatedBlogs, showRelated, searchQuery = "" }) => {
 
               <div className="mt-4 text-start h-24">
                 <h3 className=" text-gray-800">
-                  {card.title.rendered?.length > 33 ? (
+                  {card.title?.length > 33 ? (
                     <>
-                      {card.title.rendered.slice(0, 33)}
+                      {card.title.slice(0, 33)}
                       <span className="text-blue-500">...</span>
                     </>
                   ) : (
-                    card.title.rendered
+                    card.title
                   )}
                 </h3>
                 <p className="text-sm text-gray-600 mt-2 text-start">
-                  {card.content.rendered?.length > 130 ? (
+                  {card.content?.length > 130 ? (
                     <>
-                      {card.content.rendered.slice(0, 130)}
+                      {card.content.slice(0, 130)}
                       <span className="text-blue-500 font-black ml-1">
                         .....
                       </span>
                     </>
                   ) : (
-                    card.content.rendered
+                    card.content
                   )}
                 </p>
               </div>
