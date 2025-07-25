@@ -92,7 +92,7 @@ const Blog = () => {
                         />
 
                         <div className="mb-1 text-start pt-2">
-                          <h1 className="text-lg font-bold mb-2 text-black">
+                          <h1 className="text-lg font-bold mb-2 text-black capitalize">
                             {item.title}
                           </h1>
                           <p className="text-sm text-gray-600 mt-2 text-start">
@@ -126,7 +126,7 @@ const Blog = () => {
                             loading="lazy"
                           />
 
-                          <h1 className="text-sm md:text-base font-bold lg:mb-2 mb-0 text-black ">
+                          <h1 className="text-sm md:text-base font-bold lg:mb-2 mb-0 text-black capitalize ">
                             {item.title}
                           </h1>
                           <p className="text-sm text-gray-600 mt-2 text-start">

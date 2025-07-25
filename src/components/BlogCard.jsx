@@ -69,7 +69,7 @@ const BlogCard = ({ showAll, relatedBlogs, showRelated, searchQuery = "" }) => {
               />
 
               <div className="mt-4 text-start h-24">
-                <h3 className=" text-gray-800">
+                <h3 className=" text-gray-800 capitalize">
                   {card.title?.length > 33 ? (
                     <>
                       {card.title.slice(0, 33)}
