@@ -33,12 +33,7 @@ const Detail = () => {
   const relatedPosts = blogs.filter(
     (b) =>
       b.slug !== blog.slug &&
-      b.class_list
-        .find((cls) => cls.startsWith("category"))
-        .replace("category", "") ===
-        blog.class_list
-          .find((cls) => cls.startsWith("category"))
-          .replace("category", "")
+     b.category === blog.category
   );
   const recentArticles =
     blogs && blogs.length > 0 ? getRecentArticles(blogs) : [];
@@ -50,25 +45,23 @@ const Detail = () => {
         <div className="container mx-auto p-4">
           {/* Blog Title, Author, Category, and Date */}
           <div className="mb-6 w-full bg-[#222629] py-11 px-4 rounded-md shadow-[#0e23e36c] shadow-md cursor-pointer border-b-4  border-[#2f8f02] mt-5 lg:mt-0">
-            <h1 className="md:text-3xl text-xl">{blog.title}</h1>
+            <h1 className="md:text-3xl text-xl text-white capitalize">{blog.title}</h1>
             <dl className="py-2 flex flex-wrap md:w-2/5 md:gap-2 mt-4 md:mt-2 gap-x-4 gap-y-2">
               <div className="flex items-center gap-2">
                 <FaUserEdit className="icon-2 text-[#2f8f02]" />
-                <h6>{blog.author}</h6>
+                <h6 className="text-white capitalize">{blog.author}</h6>
               </div>
               <div className="flex items-center gap-2">
                 <BiSolidCategory className="icon-2 text-[#2f8f02]" />
-                <h6>
-                {
-      blog.class_list
-        .find((cls) => cls.startsWith("category"))
-        .replace("category", "")
-    }
+                <h6 className=" text-white capitalize">
+                
+     {blog.category}
+    
                 </h6>
               </div>
               <div className="flex items-center gap-2">
                 <CiCalendarDate className="icon-2  text-[#2f8f02]" />
-                <h6>{new Date(blog.date).toLocaleDateString()}</h6>
+                <h6 className="text-white capitalize">{new Date(blog.published_at).toLocaleDateString()}</h6>
               </div>
             </dl>
           </div>
